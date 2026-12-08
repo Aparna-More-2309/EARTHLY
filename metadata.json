@@ -1,0 +1,6 @@
+{
+  "name": "Earthly",
+  "description": "Connect with people, discover local communities, and turn shared interests into real-world action.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
