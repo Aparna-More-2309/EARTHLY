@@ -71,7 +71,11 @@ export const HomePage: React.FC = () => {
       {/* Greeting Header */}
       <header className="mb-6">
         <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[var(--text-primary)]">
-          Good evening, {firstName}!
+          {(() => {
+            const h = new Date().getHours();
+            return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+          })()}
+          , <span className="text-gradient-earth">{firstName}</span>!
         </h1>
         <p className="mt-1 text-[15px] text-[var(--text-secondary)]">
           Here&apos;s what&apos;s happening in your community.

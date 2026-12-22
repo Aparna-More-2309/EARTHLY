@@ -1,91 +1,47 @@
 import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import {
-  Home,
-  Compass,
-  Calendar,
-  Users,
-  User,
-  Bell,
-  Plus,
-  Settings,
-} from 'lucide-react';
-import { useApp } from '../../context/AppContext';
-import { BrandWordmark } from '../common/BrandWordmark';
+import { NavLink, useLocation } from 'react-router-dom';
+import { motion } from 'motion/react';
+import { Home, Compass, Calendar, Users, User } from 'lucide-react';
 
-export const MobileHeader: React.FC = () => {
-  const { unreadNotificationsCount, setCreateEventOpen } = useApp();
+const NAV_ITEMS = [
+  { to: '/home', label: 'Home', icon: Home },
+  { to: '/explore', label: 'Explore', icon: Compass },
+  { to: '/events', label: 'Events', icon: Calendar },
+  { to: '/communities', label: 'Groups', icon: Users },
+  { to: '/profile', label: 'Profile', icon: User },
+];
 
-  return (
-    <header className="lg:hidden sticky top-0 z-30 h-[52px] px-4 flex items-center justify-between bg-[var(--bg-surface)]/95 backdrop-blur-sm border-b border-[var(--border-subtle)]">
-      <Link to="/home" aria-label="Earthly Home">
-        <BrandWordmark size="sm" />
-      </Link>
-      <div className="flex items-center gap-1">
-        <button
-          type="button"
-          onClick={() => setCreateEventOpen(true)}
-          aria-label="Create event"
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[10px] bg-[#183D32] text-white text-xs font-medium cursor-pointer"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          <span>Event</span>
-        </button>
-        <Link
-          to="/notifications"
-          aria-label="Notifications"
-          className="relative p-2 rounded-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
-        >
-          <Bell className="w-5 h-5" />
-          {unreadNotificationsCount > 0 && (
-            <span className="absolute top-1 right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#E88976] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
-              {unreadNotificationsCount}
-            </span>
-          )}
-        </Link>
-        <Link
-          to="/settings"
-          aria-label="Settings"
-          className="p-2 rounded-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
-        >
-          <Settings className="w-5 h-5" />
-        </Link>
-      </div>
-    </header>
-  );
-};
-
+/** Floating pill tab bar for small screens (the top navbar hides its links below md). */
 export const MobileBottomNav: React.FC = () => {
-  const navItems = [
-    { to: '/home', label: 'Home', icon: Home },
-    { to: '/explore', label: 'Explore', icon: Compass },
-    { to: '/events', label: 'Events', icon: Calendar },
-    { to: '/communities', label: 'Groups', icon: Users },
-    { to: '/profile', label: 'Profile', icon: User },
-  ];
+  const { pathname } = useLocation();
 
   return (
     <nav
       aria-label="Mobile navigation"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-[56px] bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] grid grid-cols-5 px-1"
+      className="md:hidden fixed bottom-3 inset-x-3 z-40 h-[62px] glass rounded-[22px] border border-[var(--border-strong)] shadow-[0_16px_40px_-16px_rgba(0,0,0,0.35)] grid grid-cols-5 px-1.5"
     >
-      {navItems.map(({ to, label, icon: Icon }) => (
-        <NavLink
-          key={to}
-          to={to}
-          end={to === '/profile'}
-          className={({ isActive }) =>
-            `flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors min-h-[44px] ${
-              isActive
-                ? 'text-[#183D32] dark:text-[#E8B85C] font-semibold'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-            }`
-          }
-        >
-          <Icon className="w-[19px] h-[19px]" />
-          <span>{label}</span>
-        </NavLink>
-      ))}
+      {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
+        const active = pathname === to || pathname.startsWith(`${to}/`);
+        return (
+          <NavLink
+            key={to}
+            to={to}
+            className={`relative flex flex-col items-center justify-center gap-0.5 my-1.5 rounded-[16px] text-[10.5px] font-medium transition-colors ${
+              active ? 'text-white dark:text-[#101613]' : 'text-[var(--text-muted)]'
+            }`}
+          >
+            {active && (
+              <motion.span
+                layoutId="mobile-nav-pill"
+                className="absolute inset-0 rounded-[16px] bg-[#183D32] dark:bg-[#E8B85C]"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+              />
+            )}
+            <Icon className="relative w-[19px] h-[19px]" />
+            <span className="relative">{label}</span>
+          </NavLink>
+        );
+      })}
     </nav>
   );
 };
