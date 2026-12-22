@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Calendar, MapPin, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { CURRENT_USER_ID } from '../../data/users';
 import { Avatar } from '../common/Avatar';
@@ -17,7 +16,6 @@ const TRENDING_TOPICS = [
 export const RightSidebar: React.FC = () => {
   const navigate = useNavigate();
   const {
-    events,
     communities,
     users,
     connectedUserIds,
@@ -25,7 +23,6 @@ export const RightSidebar: React.FC = () => {
     toggleConnectUser,
   } = useApp();
 
-  const upcomingEvents = events.slice(0, 3);
   const suggestedCommunities = communities
     .filter((c) => !c.memberIds.includes(CURRENT_USER_ID))
     .slice(0, 3);
@@ -41,50 +38,10 @@ export const RightSidebar: React.FC = () => {
       : users.filter((u) => u.id !== CURRENT_USER_ID).slice(0, 3);
 
   return (
-    <aside className="hidden xl:block w-[316px] shrink-0 py-6 pr-6 pl-2">
-      <div className="sticky top-6 space-y-6">
-        {/* Upcoming Events */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-[16px] p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-[15px] font-bold text-[var(--text-primary)]">
-              Upcoming Events
-            </h2>
-            <Link
-              to="/events"
-              className="text-xs font-medium text-[#347A5A] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
-            >
-              See all
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-          <div className="divide-y divide-[var(--border-subtle)]">
-            {upcomingEvents.map((event) => (
-              <Link
-                key={event.id}
-                to={`/events/${event.id}`}
-                className="block py-3 first:pt-0 last:pb-0 group"
-              >
-                <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[#347A5A] transition-colors line-clamp-1">
-                  {event.title}
-                </p>
-                <div className="mt-1 flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                  <span className="inline-flex items-center gap-1 whitespace-nowrap">
-                    <Calendar className="w-3.5 h-3.5" />
-                    {event.displayDate}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1 truncate">
-                    <MapPin className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{event.city}</span>
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-
+    <aside className="hidden xl:block w-[316px] shrink-0 py-6">
+      <div className="sticky top-[92px] space-y-5">
         {/* Suggested Communities */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-[16px] p-5">
+        <section className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-[18px] p-5 card-lift hover:border-[var(--border-strong)]">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-[15px] font-bold text-[var(--text-primary)]">
               Suggested Communities
@@ -134,7 +91,7 @@ export const RightSidebar: React.FC = () => {
         </section>
 
         {/* People You May Know */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-[16px] p-5">
+        <section className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-[18px] p-5 card-lift hover:border-[var(--border-strong)]">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-[15px] font-bold text-[var(--text-primary)]">
               People to Connect With
@@ -184,7 +141,7 @@ export const RightSidebar: React.FC = () => {
         </section>
 
         {/* Trending Interests */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-[16px] p-5">
+        <section className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-[18px] p-5 card-lift hover:border-[var(--border-strong)]">
           <h2 className="font-display text-[15px] font-bold text-[var(--text-primary)] mb-3.5">
             Trending Locally
           </h2>
