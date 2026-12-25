@@ -113,7 +113,7 @@ export const CommunitiesPage: React.FC = () => {
               onClick={() => setCategory(cat)}
               className={`px-3.5 py-2 rounded-[10px] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
                 active
-                  ? 'bg-[#183D32] text-white border-[#183D32] dark:bg-[#347A5A] dark:border-[#347A5A]'
+                  ? 'bg-[var(--t-800)] text-white border-[var(--t-800)] dark:bg-[var(--t-500)] dark:border-[var(--t-500)]'
                   : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
               }`}
             >

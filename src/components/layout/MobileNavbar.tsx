@@ -27,13 +27,13 @@ export const MobileBottomNav: React.FC = () => {
             key={to}
             to={to}
             className={`relative flex flex-col items-center justify-center gap-0.5 my-1.5 rounded-[16px] text-[10.5px] font-medium transition-colors ${
-              active ? 'text-white dark:text-[#101613]' : 'text-[var(--text-muted)]'
+              active ? 'text-white dark:text-[var(--t-ink)]' : 'text-[var(--text-muted)]'
             }`}
           >
             {active && (
               <motion.span
                 layoutId="mobile-nav-pill"
-                className="absolute inset-0 rounded-[16px] bg-[#183D32] dark:bg-[#E8B85C]"
+                className="absolute inset-0 rounded-[16px] bg-[var(--t-800)] dark:bg-[var(--t-accent)]"
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
               />
             )}

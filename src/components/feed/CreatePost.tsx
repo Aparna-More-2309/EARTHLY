@@ -143,7 +143,7 @@ export const CreatePost: React.FC<CreatePostProps> = ({ defaultCommunityId }) =>
                   </button>
                 ))}
               </div>
-              <label className="inline-flex items-center gap-2 text-xs font-medium text-[#347A5A] hover:underline cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--t-500)] hover:underline cursor-pointer">
                 <ImagePlus className="w-3.5 h-3.5" />
                 <span>Upload image from computer</span>
                 <input
@@ -163,7 +163,7 @@ export const CreatePost: React.FC<CreatePostProps> = ({ defaultCommunityId }) =>
                 onClick={() => setShowPhotoPicker((v) => !v)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <ImagePlus className="w-4 h-4 text-[#347A5A]" />
+                <ImagePlus className="w-4 h-4 text-[var(--t-500)]" />
                 <span>Add photo</span>
               </button>
 
@@ -172,7 +172,7 @@ export const CreatePost: React.FC<CreatePostProps> = ({ defaultCommunityId }) =>
                   aria-label="Select community"
                   value={communityId}
                   onChange={(e) => setCommunityId(e.target.value)}
-                  className="text-xs px-2.5 py-1.5 rounded-[10px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-transparent hover:border-[var(--border-subtle)] focus:outline-none focus:border-[#347A5A] max-w-[175px]"
+                  className="text-xs px-2.5 py-1.5 rounded-[10px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-transparent hover:border-[var(--border-subtle)] focus:outline-none focus:border-[var(--t-500)] max-w-[175px]"
                 >
                   <option value="">General feed</option>
                   {communities.map((c) => (
@@ -188,7 +188,7 @@ export const CreatePost: React.FC<CreatePostProps> = ({ defaultCommunityId }) =>
                   aria-label="Select topic category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as CategoryName)}
-                  className="text-xs px-2.5 py-1.5 rounded-[10px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-transparent hover:border-[var(--border-subtle)] focus:outline-none focus:border-[#347A5A]"
+                  className="text-xs px-2.5 py-1.5 rounded-[10px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-transparent hover:border-[var(--border-subtle)] focus:outline-none focus:border-[var(--t-500)]"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>

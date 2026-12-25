@@ -118,6 +118,8 @@ export interface NotificationItem {
   linkTo: string;
 }
 
+export type ColorTheme = 'nature' | 'animal' | 'aqua';
+
 export interface UserSettings {
   emailNotifications: boolean;
   eventReminders: boolean;
@@ -127,6 +129,7 @@ export interface UserSettings {
   showLocation: boolean;
   allowEventInvites: boolean;
   theme: 'light' | 'dark';
+  colorTheme: ColorTheme;
   compactFeed: boolean;
 }
 

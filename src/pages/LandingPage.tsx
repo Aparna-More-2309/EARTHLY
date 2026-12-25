@@ -7,78 +7,26 @@ import {
   useTransform,
   useSpring,
   useInView,
-  useMotionValue,
   animate,
 } from 'motion/react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Calendar,
-  MapPin,
-  Users,
-  Compass,
-  Sprout,
-  HeartHandshake,
-  BadgeCheck,
-  Leaf,
-  Menu,
-  X,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { IMAGES } from '../data/assets';
 import { BrandWordmark } from '../components/common/BrandWordmark';
-import { MediaCover } from '../components/common/MediaCover';
 import { Marquee } from '../components/common/Marquee';
+import { ThemeParticles, WaveBand } from '../components/common/ThemeParticles';
+import { ThemeSwitcher } from '../components/common/ThemeSwitcher';
+import { CursorEffects } from '../components/common/CursorEffects';
+import { useColorTheme } from '../theme/useTheme';
 
 /* ───────────────────────── content ───────────────────────── */
 
-const ROTATING_ACTIONS = [
-  'Plant trees',
-  'Clean lakes',
-  'Walk trails',
-  'Restore parks',
-  'Grow gardens',
-];
-
-const ACTIVITIES = [
-  'Tree Plantation',
-  'Lake Cleanups',
-  'Nature Walks',
-  'Heritage Trails',
-  'Composting Circles',
-  'Beach Drives',
-  'Seed Swaps',
-  'Sunrise Cycling',
-  'Waste Audits',
-  'Bird Counts',
-];
-
-const HOW_IT_WORKS = [
-  {
-    icon: Compass,
-    title: 'Discover',
-    description:
-      'Find plantation drives, cleanups and nature walks happening near you — filtered by city, cause and date.',
-  },
-  {
-    icon: Users,
-    title: 'Connect',
-    description:
-      'Join local, campus and cause-based communities of people who care about the same things you do.',
-  },
-  {
-    icon: Sprout,
-    title: 'Participate',
-    description:
-      'Register in two clicks, see who else is going, and show up. Or host your own drive in minutes.',
-  },
-  {
-    icon: BadgeCheck,
-    title: 'Make it count',
-    description:
-      'Every event an organiser verifies you attended lands on your Earthly Passport — real impact, no vanity metrics.',
-  },
-];
+/**
+ * Steps of the "How Earthly works" loop.
+ * Laid out as a 2×2 grid:   [1][2]
+ *                           [4][3]   → the connector runs 1→2→3→4 (and loops back to 1)
+ */
+const STEPS = ['Discover', 'Connect', 'Participate', 'Make it count'];
+const GRID_ORDER = [0, 1, 3, 2]; // DOM order of STEPS inside the 2×2 grid
 
 const IMPACT_STATS = [
   { value: 12400, suffix: '+', label: 'Neighbours across 9 Indian cities' },
@@ -87,17 +35,6 @@ const IMPACT_STATS = [
   { value: 4.8, suffix: ' hrs', decimals: 1, label: 'Avg. monthly hands-on time' },
 ];
 
-/* Deterministic "random" leaves so renders are stable */
-const LEAVES = Array.from({ length: 14 }, (_, i) => ({
-  left: (i * 37) % 100,
-  delay: -((i * 2.3) % 18),
-  duration: 14 + ((i * 7) % 10),
-  size: 14 + ((i * 5) % 14),
-  drift: ((i % 2 ? 1 : -1) * (40 + ((i * 13) % 80))),
-  spin: 360 + ((i * 90) % 360),
-  color: ['#347A5A', '#6FBF8E', '#E8B85C', '#9CCB9F'][i % 4],
-}));
-
 /* ───────────────────────── small motion helpers ───────────────────────── */
 
 const reveal = {
@@ -105,37 +42,9 @@ const reveal = {
   show: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay: i * 0.08, ease: [0.2, 0.8, 0.2, 1] as const },
+    transition: { duration: 0.6, delay: i * 0.1, ease: [0.2, 0.8, 0.2, 1] as const },
   }),
 };
-
-const LeafIcon: React.FC<{ size: number; color: string }> = ({ size, color }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill={color} aria-hidden="true">
-    <path d="M20.5 3.5C11 3.5 4 8.5 4 16c0 1.5.4 2.9 1 4.1C6.6 13.8 11 10 16 8c-4.3 2.6-7.7 6.4-9.5 11.5 1.3.8 2.8 1.2 4.5 1.2 7.5 0 9.5-8 9.5-17.2z" />
-  </svg>
-);
-
-const FallingLeaves: React.FC<{ count?: number }> = ({ count = LEAVES.length }) => (
-  <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-    {LEAVES.slice(0, count).map((leaf, i) => (
-      <span
-        key={i}
-        className="absolute top-0"
-        style={
-          {
-            left: `${leaf.left}%`,
-            animation: `leaf-fall ${leaf.duration}s linear ${leaf.delay}s infinite`,
-            '--drift': `${leaf.drift}px`,
-            '--spin': `${leaf.spin}deg`,
-            opacity: 0,
-          } as React.CSSProperties
-        }
-      >
-        <LeafIcon size={leaf.size} color={leaf.color} />
-      </span>
-    ))}
-  </div>
-);
 
 const CountUp: React.FC<{ value: number; suffix?: string; decimals?: number }> = ({
   value,
@@ -167,83 +76,144 @@ const CountUp: React.FC<{ value: number; suffix?: string; decimals?: number }> =
   );
 };
 
-/** Card that tilts toward the cursor. */
-const TiltCard: React.FC<{ children: React.ReactNode; className?: string }> = ({
-  children,
-  className = '',
-}) => {
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const srx = useSpring(rx, { stiffness: 200, damping: 18 });
-  const sry = useSpring(ry, { stiffness: 200, damping: 18 });
-
-  return (
-    <motion.div
-      style={{ rotateX: srx, rotateY: sry, transformPerspective: 900 }}
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        ry.set(((e.clientX - r.left) / r.width - 0.5) * 10);
-        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 10);
-      }}
-      onMouseLeave={() => {
-        rx.set(0);
-        ry.set(0);
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-};
-
 const RotatingWord: React.FC = () => {
+  const { theme } = useColorTheme();
+  const words = theme.rotatingWords;
   const [index, setIndex] = useState(0);
+  useEffect(() => setIndex(0), [theme.id]);
   useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % ROTATING_ACTIONS.length), 2400);
+    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), 2400);
     return () => clearInterval(id);
-  }, []);
+  }, [words.length]);
 
   return (
-    <span className="relative block h-[1.18em] overflow-hidden">
+    <span className="relative block h-[1.12em] overflow-hidden">
       <AnimatePresence mode="wait">
         <motion.span
-          key={ROTATING_ACTIONS[index]}
+          key={words[index]}
           initial={{ y: '100%', opacity: 0 }}
           animate={{ y: '0%', opacity: 1 }}
           exit={{ y: '-100%', opacity: 0 }}
           transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-          className="block whitespace-nowrap pb-[0.1em]"
+          className="block whitespace-nowrap"
         >
-          <span className="text-gradient-earth">{ROTATING_ACTIONS[index]}</span>
+          <span className="text-gradient-earth">{words[index]}</span>
         </motion.span>
       </AnimatePresence>
     </span>
   );
 };
 
-const CircularBadge: React.FC = () => (
-  <div className="relative w-[112px] h-[112px]">
-    <svg viewBox="0 0 100 100" className="absolute inset-0 animate-spin-slow" aria-hidden="true">
-      <defs>
-        <path id="circle-path" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
-      </defs>
-      <text className="fill-[#183D32] dark:fill-[#E7F0E9]" fontSize="10.5" fontWeight="700" letterSpacing="2.6">
-        <textPath href="#circle-path">JOIN • ACT • BELONG • GROW • </textPath>
-      </text>
-    </svg>
-    <div className="absolute inset-[30px] rounded-full bg-[#E8B85C] flex items-center justify-center shadow-lg">
-      <Leaf className="w-6 h-6 text-[#183D32]" />
-    </div>
-  </div>
+/** Arrow chip sitting in a gap of the 2×2 grid, pointing along the flow. */
+const FlowArrow: React.FC<{ className: string; rotate: number; dashed?: boolean; delay: number }> = ({
+  className,
+  rotate,
+  dashed,
+  delay,
+}) => (
+  <span className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 ${className}`}>
+    <motion.span
+      initial={{ opacity: 0, scale: 0.4 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ delay, type: 'spring', stiffness: 300, damping: 18 }}
+      className={`w-9 h-9 rounded-full flex items-center justify-center shadow-md ${
+        dashed
+          ? 'bg-[var(--bg-surface)] border border-dashed border-[var(--t-400)] text-[var(--t-400)]'
+          : 'bg-[var(--t-800)] dark:bg-[var(--t-500)] text-[var(--t-accent)]'
+      }`}
+    >
+      <ArrowRight className="w-4 h-4" style={{ transform: `rotate(${rotate}deg)` }} />
+    </motion.span>
+  </span>
 );
+
+/**
+ * Drives the "How it works" colour sweep: while the grid is on screen, cards fill
+ * one after another in flow order (1 → 2 → 3 → 4), hold, clear, and repeat.
+ * Returns how many cards are currently filled (0–4).
+ */
+function useFlowSequence(ref: React.RefObject<HTMLElement | null>): number {
+  const inView = useInView(ref, { margin: '-120px' });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!inView) {
+      setCount(0);
+      return;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let n = 0;
+    let timer: number;
+    const tick = () => {
+      n = n >= 4 ? 0 : n + 1;
+      setCount(n);
+      // pause longer when all four are filled, and briefly when cleared
+      timer = window.setTimeout(tick, n === 4 ? 1800 : n === 0 ? 700 : 850);
+    };
+    timer = window.setTimeout(tick, 500);
+    return () => window.clearTimeout(timer);
+  }, [inView]);
+
+  return count;
+}
+
+/** Direction each card's colour sweeps in from, following the flow. */
+const FILL_FROM = [
+  'translateX(-101%)', // 1 — left → right
+  'translateX(-101%)', // 2 — left → right
+  'translateY(-101%)', // 3 — top → bottom
+  'translateX(101%)', //  4 — right → left
+];
+
+const FlowCard: React.FC<{ stepIdx: number; filled: boolean }> = ({ stepIdx, filled }) => {
+  const [hover, setHover] = useState(false);
+  const on = filled || hover;
+  return (
+    <motion.div
+      variants={reveal}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: '-40px' }}
+      custom={stepIdx}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      className="group relative z-10 aspect-square rounded-[26px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden card-lift"
+    >
+      {/* Colour sweep, same style as the Get started button */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-[var(--t-800)] dark:bg-[var(--t-600)] transition-transform duration-700 ease-out"
+        style={{ transform: on ? 'translate(0, 0)' : FILL_FROM[stepIdx] }}
+      />
+      {/* Watermark number filling the card */}
+      <span
+        aria-hidden="true"
+        className={`absolute inset-0 flex items-center justify-center font-display font-extrabold leading-none select-none text-[clamp(9rem,24vw,21rem)] tracking-[-0.06em] transition-all duration-700 ${
+          on ? 'text-[var(--t-accent)] opacity-[0.22] scale-105' : 'text-[var(--t-500)] opacity-[0.14]'
+        }`}
+      >
+        {stepIdx + 1}
+      </span>
+      <div className="relative h-full flex items-center justify-center text-center p-4">
+        <h3
+          className={`font-display font-extrabold uppercase text-[clamp(1.05rem,2.4vw,1.9rem)] leading-[1.05] transition-colors duration-500 ${
+            on ? 'text-white' : 'text-[var(--t-800)] dark:text-[var(--t-50)]'
+          }`}
+        >
+          {STEPS[stepIdx]}
+        </h3>
+      </div>
+    </motion.div>
+  );
+};
 
 /* ───────────────────────── page ───────────────────────── */
 
 export const LandingPage: React.FC = () => {
-  const { communities, events, showToast } = useApp();
-  const featuredCommunities = communities.filter((c) => c.featured).slice(0, 3);
-  const upcomingEvents = events.slice(0, 6);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { showToast } = useApp();
+  const { theme } = useColorTheme();
+  const MotifIcon = theme.motifIcon;
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
@@ -254,134 +224,74 @@ export const LandingPage: React.FC = () => {
     offset: ['start start', 'end start'],
   });
   const imageY = useTransform(heroProgress, [0, 1], ['0%', '18%']);
-  const cardY = useTransform(heroProgress, [0, 1], [0, -90]);
   const textY = useTransform(heroProgress, [0, 1], [0, 60]);
+
+  const flowRef = useRef<HTMLDivElement>(null);
+  const filledCount = useFlowSequence(flowRef);
+
+  /** On the landing page the logo scrolls back to the top instead of navigating. */
+  const scrollToTop = (e: React.MouseEvent) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleFooterNotice = (label: string) => {
     showToast(`${label} information is part of the upcoming public launch.`, 'info');
   };
 
-  const navLinks = [
-    { href: '#how', label: 'How it works' },
-    { href: '/communities', label: 'Communities' },
-    { href: '/events', label: 'Events' },
-  ];
-
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-x-hidden">
+      <CursorEffects />
+
       {/* Scroll progress */}
       <motion.div
         style={{ scaleX: progress }}
-        className="fixed top-0 inset-x-0 h-[3px] origin-left z-50 bg-gradient-to-r from-[#347A5A] via-[#6FBF8E] to-[#E8B85C]"
+        className="fixed top-0 inset-x-0 h-[3px] origin-left z-50 bg-gradient-to-r from-[var(--t-500)] via-[var(--t-300)] to-[var(--t-accent)]"
       />
 
-      {/* ───── Floating nav ───── */}
-      <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-5 pt-3">
-        <motion.div
-          initial={{ y: -30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-          className="max-w-[1240px] mx-auto glass border border-[var(--border-subtle)] rounded-[20px] shadow-[0_12px_32px_-20px_rgba(24,61,50,0.5)]"
+      {/* ───── Logo + theme button (no navbar) ───── */}
+      <motion.header
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+        className="fixed top-0 left-0 z-40 p-4 sm:p-6 flex items-center gap-3"
+      >
+        <a
+          href="/"
+          onClick={scrollToTop}
+          aria-label="Earthly — back to top"
+          className="glass border border-[var(--border-subtle)] rounded-[14px] px-4 h-11 inline-flex items-center shadow-[0_10px_28px_-18px_color-mix(in_srgb,var(--t-800)_60%,transparent)]"
         >
-          <div className="h-[62px] px-4 sm:px-5 flex items-center justify-between gap-6">
-            <Link to="/" aria-label="Earthly Home">
-              <BrandWordmark size="md" />
-            </Link>
-            <nav aria-label="Primary" className="hidden md:flex items-center gap-1 text-sm font-medium">
-              {navLinks.map((l) =>
-                l.href.startsWith('#') ? (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    className="px-3.5 py-2 rounded-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
-                  >
-                    {l.label}
-                  </a>
-                ) : (
-                  <Link
-                    key={l.href}
-                    to={l.href}
-                    className="px-3.5 py-2 rounded-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
-                  >
-                    {l.label}
-                  </Link>
-                )
-              )}
-            </nav>
-            <div className="flex items-center gap-2">
-              <Link
-                to="/home"
-                className="hidden sm:inline-flex px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                Log in
-              </Link>
-              <Link
-                to="/home"
-                className="group inline-flex items-center gap-1.5 h-10 px-4 rounded-[12px] bg-[#183D32] dark:bg-[#347A5A] text-white text-sm font-semibold hover:bg-[#122F26] transition-colors"
-              >
-                Join Earthly
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-              <button
-                type="button"
-                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-                onClick={() => setMobileOpen((o) => !o)}
-                className="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-[12px] hover:bg-[var(--bg-subtle)] cursor-pointer"
-              >
-                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
-            </div>
-          </div>
-          <AnimatePresence>
-            {mobileOpen && (
-              <motion.nav
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="md:hidden overflow-hidden border-t border-[var(--border-subtle)]"
-              >
-                <div className="p-3 flex flex-col">
-                  {navLinks.map((l) =>
-                    l.href.startsWith('#') ? (
-                      <a
-                        key={l.href}
-                        href={l.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="px-3 py-2.5 rounded-[10px] text-sm font-medium hover:bg-[var(--bg-subtle)]"
-                      >
-                        {l.label}
-                      </a>
-                    ) : (
-                      <Link
-                        key={l.href}
-                        to={l.href}
-                        className="px-3 py-2.5 rounded-[10px] text-sm font-medium hover:bg-[var(--bg-subtle)]"
-                      >
-                        {l.label}
-                      </Link>
-                    )
-                  )}
-                </div>
-              </motion.nav>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      </header>
+          <BrandWordmark size="md" />
+        </a>
+      </motion.header>
+
+      {/* Theme button: the spinning badge, top right — vertically centred on the logo row */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.4, type: 'spring', stiffness: 200, damping: 16 }}
+        className="fixed top-5 right-0 z-40 p-4 sm:p-6"
+      >
+        <div className="h-11 flex items-center">
+          <ThemeSwitcher variant="badge" align="right" />
+        </div>
+      </motion.div>
 
       {/* ───── Hero ───── */}
-      <section ref={heroRef} className="relative pt-[120px] pb-20 lg:pt-[140px] lg:pb-28">
+      <section ref={heroRef} className="relative z-10 pt-[120px] pb-20 lg:pt-[140px] lg:pb-28">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -top-24 -left-24 w-[520px] h-[520px] bg-[#6FBF8E]/25 blur-3xl animate-blob" />
+          <div className="absolute -top-24 -left-24 w-[520px] h-[520px] bg-[var(--t-300)]/25 blur-3xl animate-blob" />
           <div
-            className="absolute top-20 right-[-120px] w-[480px] h-[480px] bg-[#E8B85C]/20 blur-3xl animate-blob"
+            className="absolute top-20 right-[-120px] w-[480px] h-[480px] bg-[var(--t-accent)]/20 blur-3xl animate-blob"
             style={{ animationDelay: '-7s' }}
           />
           <div
-            className="absolute bottom-[-160px] left-1/3 w-[420px] h-[420px] bg-[#347A5A]/15 blur-3xl animate-blob"
+            className="absolute bottom-[-160px] left-1/3 w-[420px] h-[420px] bg-[var(--t-500)]/15 blur-3xl animate-blob"
             style={{ animationDelay: '-12s' }}
           />
         </div>
-        <FallingLeaves />
+        <ThemeParticles />
 
         <div className="relative max-w-[1240px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">
           <motion.div style={{ y: textY }} className="lg:col-span-6">
@@ -389,11 +299,11 @@ export const LandingPage: React.FC = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
-              className="inline-flex items-center gap-2.5 pl-2 pr-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] glass text-[13px] font-medium text-[var(--text-secondary)]"
+              className="inline-flex items-center gap-2.5 pl-2 pr-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] glass font-subtle text-[13px] text-[var(--text-secondary)]"
             >
               <span className="relative flex h-2 w-2 ml-1">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-[#347A5A] animate-ping-soft" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#347A5A]" />
+                <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--t-500)] animate-ping-soft" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--t-500)]" />
               </span>
               Live in Pune, Bengaluru, Mumbai &amp; beyond
             </motion.div>
@@ -402,7 +312,7 @@ export const LandingPage: React.FC = () => {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-              className="mt-6 font-display font-extrabold text-[clamp(2.5rem,5.2vw,4.4rem)] leading-[1.04] tracking-[-0.035em]"
+              className="mt-6 font-display font-extrabold text-[clamp(2.3rem,4.6vw,4rem)] leading-[1.02] tracking-[-0.02em]"
             >
               <span className="block">Find your people.</span>
               <RotatingWord />
@@ -413,32 +323,25 @@ export const LandingPage: React.FC = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="mt-6 text-[17px] sm:text-lg leading-[1.65] text-[var(--text-secondary)] max-w-[520px]"
+              className="mt-6 font-subtle text-[17px] sm:text-lg leading-[1.7] text-[var(--text-secondary)] max-w-[500px]"
             >
-              Earthly connects people who care about the planet with local communities and
-              real-world activities — so caring turns into showing up.
+              Care about the planet?
+              Let's meet!
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="mt-9 flex flex-wrap items-center gap-3.5"
+              className="mt-9"
             >
               <Link
-                to="/home"
-                className="group relative inline-flex items-center gap-2 h-[52px] px-7 rounded-[14px] bg-[#183D32] dark:bg-[#347A5A] text-white font-semibold overflow-hidden shadow-[0_16px_32px_-14px_rgba(24,61,50,0.8)]"
+                to="/auth"
+                className="group relative inline-flex items-center gap-2.5 h-[56px] px-8 rounded-[16px] bg-[var(--t-800)] dark:bg-[var(--t-500)] text-white font-display font-bold uppercase tracking-wide overflow-hidden shadow-[0_16px_32px_-14px_color-mix(in_srgb,var(--t-800)_80%,transparent)]"
               >
-                <span className="absolute inset-0 -translate-x-full group-hover:translate-x-0 bg-[#347A5A] transition-transform duration-500 ease-out" />
-                <span className="relative">Get started — it&apos;s free</span>
+                <span className="absolute inset-0 -translate-x-full group-hover:translate-x-0 bg-[var(--t-500)] transition-transform duration-500 ease-out" />
+                <span className="relative">Get started</span>
                 <ArrowRight className="relative w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                to="/events"
-                className="inline-flex items-center gap-2 h-[52px] px-6 rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-surface)] font-semibold hover:bg-[var(--bg-subtle)] transition-colors"
-              >
-                <Calendar className="w-4 h-4" />
-                Browse events
               </Link>
             </motion.div>
 
@@ -449,7 +352,7 @@ export const LandingPage: React.FC = () => {
               className="mt-9 flex items-center gap-3"
             >
               <div className="flex -space-x-2.5">
-                {['#347A5A', '#E8B85C', '#E88976', '#5E85A3', '#183D32'].map((c, i) => (
+                {['var(--t-500)', 'var(--t-accent)', '#E88976', 'var(--t-300)', 'var(--t-800)'].map((c, i) => (
                   <motion.span
                     key={c}
                     initial={{ scale: 0 }}
@@ -462,10 +365,10 @@ export const LandingPage: React.FC = () => {
                   </motion.span>
                 ))}
               </div>
-              <p className="text-sm text-[var(--text-secondary)] leading-tight">
-                <span className="font-semibold text-[var(--text-primary)]">12,400+ neighbours</span>
+              <p className="text-sm leading-tight">
+                <span className="font-display font-bold uppercase text-[var(--text-primary)]">12,400+ neighbours</span>
                 <br />
-                already showing up
+                <span className="font-subtle text-[var(--text-secondary)]">already showing up</span>
               </p>
             </motion.div>
           </motion.div>
@@ -476,96 +379,50 @@ export const LandingPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.94, rotate: -2 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ delay: 0.3, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-              className="relative h-[380px] sm:h-[480px] rounded-[28px] overflow-hidden border border-[var(--border-subtle)] shadow-[0_40px_80px_-40px_rgba(24,61,50,0.6)]"
+              className="relative h-[380px] sm:h-[480px] rounded-[28px] overflow-hidden border border-[var(--border-subtle)] shadow-[0_40px_80px_-40px_color-mix(in_srgb,var(--t-800)_60%,transparent)]"
             >
               <motion.img
                 style={{ y: imageY, scale: 1.15 }}
-                src={IMAGES.heroGathering}
-                alt="Community members sharing plants together at a sunlit park"
+                key={theme.heroImage}
+                src={theme.heroImage}
+                alt={theme.heroImageAlt}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-white">
-                <p className="text-xs uppercase tracking-[0.14em] text-white/75">Last Sunday</p>
-                <p className="font-display text-lg font-bold">Plant Swap · Lalbagh East Lawn</p>
+                <p className="font-subtle text-xs uppercase tracking-[0.16em] text-white/75">{theme.heroCaption.kicker}</p>
+                <p className="font-display text-lg font-bold uppercase">{theme.heroCaption.title}</p>
               </div>
             </motion.div>
 
-            {/* Floating cards */}
-            <motion.div
-              style={{ y: cardY }}
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="absolute -left-4 sm:-left-10 top-10"
-            >
-              <div className="animate-float glass border border-[var(--border-subtle)] rounded-[18px] p-3.5 pr-5 flex items-center gap-3 shadow-xl">
-                <span className="w-11 h-11 rounded-[12px] bg-[var(--bg-sage)] flex items-center justify-center">
-                  <Sprout className="w-5 h-5 text-[#347A5A]" />
-                </span>
-                <div>
-                  <p className="text-[11px] text-[var(--text-muted)]">Verified attendees this month</p>
-                  <p className="font-display text-lg font-extrabold">
-                    <CountUp value={1286} />
-                  </p>
-                </div>
-              </div>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1, duration: 0.6 }}
-              className="absolute -right-2 sm:-right-6 bottom-24"
-            >
-              <div
-                className="animate-float glass border border-[var(--border-subtle)] rounded-[18px] p-3.5 w-[230px] shadow-xl"
-                style={{ animationDelay: '-3s' }}
-              >
-                <p className="text-[11px] font-semibold text-[#347A5A] uppercase tracking-wide">
-                  Up next · Sun 7:00 AM
-                </p>
-                <p className="mt-1 text-sm font-bold leading-snug">Agara Lake Community Cleanup</p>
-                <div className="mt-2.5 h-1.5 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: '72%' }}
-                    transition={{ delay: 1.4, duration: 1.4, ease: 'easeOut' }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#347A5A] to-[#E8B85C]"
-                  />
-                </div>
-                <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">43 of 60 spots filled</p>
-              </div>
-            </motion.div>
-
-            <div className="absolute -top-8 right-6 hidden sm:block">
-              <CircularBadge />
-            </div>
           </div>
         </div>
       </section>
 
-      {/* ───── Activity marquee band ───── */}
-      <section className="relative bg-gradient-earth-animated text-white py-7 -rotate-[1.2deg] scale-[1.03] shadow-[0_20px_50px_-30px_rgba(0,0,0,0.6)]">
+      {theme.particles === 'bubbles' && <WaveBand className="relative z-10 -mt-14 h-14" />}
+
+      {/* ───── Activity marquee band (straight) ───── */}
+      <section className="relative z-10 bg-gradient-earth-animated text-white py-7 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.6)]">
         <Marquee duration={45} fade={false} gapClassName="gap-10">
-          {ACTIVITIES.map((a, i) => (
+          {theme.activities.map((a, i) => (
             <span key={a} className="flex items-center gap-10">
               <span
-                className={`font-display text-3xl sm:text-5xl font-extrabold tracking-tight whitespace-nowrap ${
-                  i % 2 ? 'outline-text text-[#9CCB9F]' : ''
+                className={`font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight whitespace-nowrap ${
+                  i % 2 ? 'outline-text text-[var(--t-200)]' : ''
                 }`}
               >
                 {a}
               </span>
-              <Leaf className="w-7 h-7 text-[#E8B85C] shrink-0" />
+              <MotifIcon className="w-7 h-7 text-[var(--t-accent)] shrink-0" />
             </span>
           ))}
         </Marquee>
       </section>
 
       {/* ───── Stats ───── */}
-      <section className="max-w-[1240px] mx-auto px-5 sm:px-8 pt-24 pb-6">
+      <section className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8 pt-24 pb-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {IMPACT_STATS.map((stat, i) => (
             <motion.div
@@ -577,289 +434,90 @@ export const LandingPage: React.FC = () => {
               custom={i}
               className="card-lift rounded-[20px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
             >
-              <p className="font-display text-3xl sm:text-[42px] font-extrabold tracking-tight text-[#183D32] dark:text-[#E7F0E9] leading-none">
+              <p className="font-display text-3xl sm:text-[42px] font-extrabold tracking-tight text-[var(--t-800)] dark:text-[var(--t-50)] leading-none">
                 <CountUp value={stat.value} suffix={stat.suffix} decimals={stat.decimals} />
               </p>
-              <p className="mt-3 text-sm text-[var(--text-secondary)] leading-snug">{stat.label}</p>
+              <p className="mt-3 font-subtle text-sm text-[var(--text-secondary)] leading-snug">{stat.label}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
       {/* ───── How it works ───── */}
-      <section id="how" className="max-w-[1240px] mx-auto px-5 sm:px-8 py-20 lg:py-28 scroll-mt-24">
-        <motion.div
-          variants={reveal}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="max-w-2xl"
-        >
-          <p className="text-sm font-semibold text-[#347A5A] uppercase tracking-[0.14em]">How Earthly works</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-balance">
-            From scrolling <span className="text-gradient-earth">to showing up.</span>
-          </h2>
-        </motion.div>
-
-        <div className="mt-14 relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <motion.div
-            aria-hidden="true"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.4, ease: [0.2, 0.8, 0.2, 1] }}
-            className="hidden lg:block absolute top-[46px] left-[8%] right-[8%] h-[2px] origin-left bg-gradient-to-r from-[#347A5A] via-[#6FBF8E] to-[#E8B85C]"
-          />
-          {HOW_IT_WORKS.map((item, i) => (
-            <motion.div
-              key={item.title}
-              variants={reveal}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: '-40px' }}
-              custom={i + 1}
-              className="group relative card-lift rounded-[22px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 hover:border-[#347A5A]/50"
-            >
-              <div className="relative z-10 w-14 h-14 rounded-[16px] bg-[var(--bg-sage)] flex items-center justify-center transition-all duration-300 group-hover:bg-[#183D32] group-hover:rotate-[-8deg]">
-                <item.icon className="w-6 h-6 text-[#347A5A] transition-colors group-hover:text-[#E8B85C]" />
-              </div>
-              <span className="absolute top-5 right-6 font-display text-5xl font-extrabold text-[var(--bg-subtle)] select-none">
-                0{i + 1}
-              </span>
-              <h3 className="mt-6 font-display text-xl font-bold">{item.title}</h3>
-              <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-                {item.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ───── Featured communities ───── */}
-      <section className="relative bg-[var(--bg-surface)] border-y border-[var(--border-subtle)] py-20 lg:py-28 overflow-hidden">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+      <section id="how" className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8 py-24 lg:py-32 scroll-mt-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+          {/* Left: heading on two lines */}
           <motion.div
             variants={reveal}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            className="flex flex-col sm:flex-row sm:items-end justify-between gap-5"
+            className="lg:col-span-5"
           >
-            <div>
-              <p className="text-sm font-semibold text-[#347A5A] uppercase tracking-[0.14em]">Communities</p>
-              <h2 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em]">
-                Groups already
-                <br />
-                building together
-              </h2>
-            </div>
-            <Link
-              to="/communities"
-              className="group inline-flex items-center gap-2 text-sm font-semibold hover:text-[#347A5A] transition-colors"
-            >
-              Browse all communities
-              <span className="w-9 h-9 rounded-full border border-[var(--border-strong)] flex items-center justify-center transition-all group-hover:bg-[#183D32] group-hover:text-white group-hover:border-transparent">
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
+            <p className="font-subtle text-sm uppercase tracking-[0.22em] text-[var(--t-500)]">How Earthly works</p>
+            <h2 className="mt-4 font-display font-extrabold text-[clamp(1.9rem,3.7vw,3.4rem)] leading-[1] tracking-[-0.02em]">
+              <span className="block whitespace-nowrap">From scrolling,</span>
+              <span className="block whitespace-nowrap text-gradient-earth">to showing up.</span>
+            </h2>
           </motion.div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredCommunities.map((community, i) => (
-              <motion.div
-                key={community.id}
-                variants={reveal}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: '-40px' }}
-                custom={i}
+          {/* Right: 2×2 flow  [1][2] / [4][3] */}
+          <div className="lg:col-span-7">
+            <div ref={flowRef} className="relative grid grid-cols-2 gap-8 sm:gap-12">
+              {/* Connector through the card centres: 1 → 2 → 3 → 4, dashed 4 → 1 closes the loop */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="absolute inset-0 w-full h-full z-0 overflow-visible"
               >
-                <TiltCard>
-                  <Link
-                    to={`/communities/${community.id}`}
-                    className="group block rounded-[22px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:shadow-[0_30px_60px_-30px_rgba(24,61,50,0.55)] transition-shadow"
-                  >
-                    <div className="relative aspect-[16/11] overflow-hidden">
-                      <MediaCover
-                        src={community.coverImage}
-                        alt={community.name}
-                        variant={community.artworkVariant}
-                        className="group-hover:scale-[1.07] transition-transform duration-700"
-                      />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full glass text-[11px] font-semibold">
-                        {community.category}
-                      </span>
-                      <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-[#183D32] flex items-center justify-center opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </span>
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-display text-lg font-bold group-hover:text-[#347A5A] transition-colors">
-                        {community.name}
-                      </h3>
-                      <p className="mt-1.5 text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">
-                        {community.description}
-                      </p>
-                      <div className="mt-4 flex items-center justify-between text-xs text-[var(--text-muted)] tabular-nums">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Users className="w-3.5 h-3.5" />
-                          {community.memberCount.toLocaleString()} members
-                        </span>
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5" />
-                          {community.location}
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </TiltCard>
-              </motion.div>
-            ))}
+                <motion.path
+                  d="M25 25 H75 V75 H25"
+                  fill="none"
+                  style={{ stroke: 'var(--t-500)' }}
+                  strokeWidth={0.7}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, margin: '-80px' }}
+                  transition={{ duration: 1.6, ease: [0.2, 0.8, 0.2, 1] }}
+                />
+                <motion.path
+                  d="M25 75 V25"
+                  fill="none"
+                  style={{ stroke: 'var(--t-300)' }}
+                  strokeWidth={0.6}
+                  strokeDasharray="1.6 1.6"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 1.6, duration: 0.6 }}
+                />
+              </svg>
+
+              {GRID_ORDER.map((stepIdx) => (
+                <FlowCard key={STEPS[stepIdx]} stepIdx={stepIdx} filled={filledCount > stepIdx} />
+              ))}
+
+              {/* Arrows in the gaps, showing direction of the flow */}
+              <FlowArrow className="left-1/2 top-1/4" rotate={0} delay={0.5} />
+              <FlowArrow className="left-3/4 top-1/2" rotate={90} delay={0.9} />
+              <FlowArrow className="left-1/2 top-3/4" rotate={180} delay={1.3} />
+              <FlowArrow className="left-1/4 top-1/2" rotate={-90} delay={1.8} dashed />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ───── Upcoming events carousel ───── */}
-      <section className="py-20 lg:py-28">
-        <motion.div
-          variants={reveal}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="max-w-[1240px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5"
-        >
-          <div>
-            <p className="text-sm font-semibold text-[#347A5A] uppercase tracking-[0.14em]">This weekend</p>
-            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em]">
-              Step outside.
-            </h2>
-            <p className="mt-2 text-[var(--text-secondary)]">Hover to pause · click to see details</p>
-          </div>
-          <Link
-            to="/events"
-            className="group inline-flex items-center gap-2 text-sm font-semibold hover:text-[#347A5A] transition-colors"
-          >
-            See all events
-            <span className="w-9 h-9 rounded-full border border-[var(--border-strong)] flex items-center justify-center transition-all group-hover:bg-[#183D32] group-hover:text-white group-hover:border-transparent">
-              <ArrowRight className="w-4 h-4" />
-            </span>
-          </Link>
-        </motion.div>
-
-        <Marquee duration={55} className="mt-12" gapClassName="gap-5">
-          {upcomingEvents.map((event) => {
-            const filled = Math.round((event.registeredUserIds.length / event.maxParticipants) * 100);
-            return (
-              <Link
-                key={event.id}
-                to={`/events/${event.id}`}
-                className="group w-[290px] sm:w-[320px] shrink-0 rounded-[22px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface)] card-lift"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <MediaCover
-                    src={event.coverImage}
-                    alt={event.title}
-                    variant={event.artworkVariant}
-                    className="group-hover:scale-[1.07] transition-transform duration-700"
-                  />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[10px] bg-white text-[#183D32] text-[12px] font-bold shadow">
-                    {event.displayDate}
-                  </span>
-                </div>
-                <div className="p-4">
-                  <p className="text-xs font-semibold text-[#347A5A]">{event.category}</p>
-                  <h3 className="mt-1 font-display text-base font-bold line-clamp-1 group-hover:text-[#347A5A] transition-colors">
-                    {event.title}
-                  </h3>
-                  <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-                    <MapPin className="w-3.5 h-3.5" />
-                    {event.city} · {event.startTime}
-                  </p>
-                  <div className="mt-3 h-1.5 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#347A5A] to-[#E8B85C]"
-                      style={{ width: `${Math.max(6, filled)}%` }}
-                    />
-                  </div>
-                  <p className="mt-1.5 text-[11px] text-[var(--text-muted)] tabular-nums">
-                    {event.registeredUserIds.length} going · {event.maxParticipants - event.registeredUserIds.length} spots left
-                  </p>
-                </div>
-              </Link>
-            );
-          })}
-        </Marquee>
-      </section>
-
-      {/* ───── Principle strip ───── */}
-      <section className="border-y border-[var(--border-subtle)] bg-[var(--bg-sage)]/60 py-5">
-        <Marquee duration={35} reverse gapClassName="gap-8">
-          {[
-            'Real-world impact over likes',
-            'Verified participation',
-            'Beginner-friendly events',
-            'Local first',
-            'Community over competition',
-            'Show up, not just scroll',
-          ].map((t) => (
-            <span key={t} className="flex items-center gap-8 text-sm sm:text-base font-semibold text-[#183D32] dark:text-[#E7F0E9] whitespace-nowrap">
-              {t}
-              <HeartHandshake className="w-4 h-4 text-[#347A5A]" />
-            </span>
-          ))}
-        </Marquee>
-      </section>
-
-      {/* ───── CTA ───── */}
-      <section className="max-w-[1240px] mx-auto px-5 sm:px-8 py-20 lg:py-28">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-          className="relative overflow-hidden rounded-[32px] bg-gradient-earth-animated text-white px-7 py-16 sm:px-14 sm:py-24 text-center"
-        >
-          <FallingLeaves count={9} />
-          <div aria-hidden="true" className="absolute -top-20 -right-20 w-72 h-72 rounded-full border border-white/10" />
-          <div aria-hidden="true" className="absolute -bottom-24 -left-16 w-80 h-80 rounded-full border border-white/10" />
-          <div className="relative">
-            <h2 className="font-display text-3xl sm:text-6xl font-extrabold tracking-[-0.035em] text-balance max-w-3xl mx-auto">
-              Your community is already out there.
-            </h2>
-            <p className="mt-5 text-base sm:text-lg text-white/80 max-w-xl mx-auto">
-              Join neighbours, students and organisers turning weekends into shared purpose.
-            </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                <Link
-                  to="/home"
-                  className="inline-flex items-center gap-2 h-[54px] px-8 rounded-[14px] bg-[#E8B85C] text-[#183D32] font-bold shadow-[0_18px_40px_-16px_rgba(232,184,92,0.8)]"
-                >
-                  Join Earthly
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </motion.div>
-              <Link
-                to="/communities"
-                className="inline-flex items-center gap-2 h-[54px] px-7 rounded-[14px] border border-white/30 font-semibold hover:bg-white/10 transition-colors"
-              >
-                Explore communities
-              </Link>
-            </div>
-          </div>
-        </motion.div>
-      </section>
-
       {/* ───── Footer ───── */}
-      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
+      <footer className="relative z-10 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8 pt-12 pb-6">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <p className="text-sm text-[var(--text-secondary)] max-w-xs">
+            <p className="font-subtle text-sm text-[var(--text-secondary)] max-w-xs">
               Connect with people. Discover communities. Act locally.
             </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--text-secondary)]">
-              <a href="#how" className="hover:text-[var(--text-primary)]">How it works</a>
-              <Link to="/explore" className="hover:text-[var(--text-primary)]">Explore</Link>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-subtle text-sm text-[var(--text-secondary)]">
               {['Contact', 'Privacy', 'Terms', 'Instagram', 'LinkedIn'].map((l) => (
                 <button
                   key={l}
@@ -874,11 +532,11 @@ export const LandingPage: React.FC = () => {
           </div>
           <p
             aria-hidden="true"
-            className="mt-10 font-display font-extrabold tracking-[-0.06em] leading-[0.8] text-[clamp(5rem,20vw,17rem)] text-center outline-text text-[#347A5A]/40 select-none"
+            className="mt-10 font-display font-extrabold tracking-[-0.06em] leading-[0.8] text-[clamp(5rem,20vw,17rem)] text-center outline-text text-[var(--t-500)]/40 select-none"
           >
             earthly.
           </p>
-          <p className="mt-6 text-center text-xs text-[var(--text-muted)]">© 2026 earthly.</p>
+          <p className="mt-6 text-center font-subtle text-xs text-[var(--text-muted)]">© 2026 earthly.</p>
         </div>
       </footer>
     </div>

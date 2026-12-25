@@ -75,7 +75,7 @@ export const PostCard: React.FC<PostCardProps> = ({ post, compact = false }) => 
             <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-snug">
               <Link
                 to={`/profile/${author.username}`}
-                className="font-display font-semibold text-[15px] text-[var(--text-primary)] hover:text-[#347A5A] transition-colors truncate"
+                className="font-display font-semibold text-[15px] text-[var(--text-primary)] hover:text-[var(--t-500)] transition-colors truncate"
               >
                 {author.name}
               </Link>
@@ -85,7 +85,7 @@ export const PostCard: React.FC<PostCardProps> = ({ post, compact = false }) => 
               {community ? (
                 <Link
                   to={`/communities/${community.id}`}
-                  className="font-medium text-[#347A5A] hover:underline"
+                  className="font-medium text-[var(--t-500)] hover:underline"
                 >
                   {community.name}
                 </Link>
@@ -201,7 +201,7 @@ export const PostCard: React.FC<PostCardProps> = ({ post, compact = false }) => 
             aria-expanded={showComments}
             className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-[10px] text-sm font-medium transition-colors cursor-pointer ${
               showComments
-                ? 'text-[#183D32] dark:text-[#E7F0E9] bg-[var(--bg-sage)]'
+                ? 'text-[var(--t-800)] dark:text-[var(--t-50)] bg-[var(--bg-sage)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
             }`}
           >
@@ -225,7 +225,7 @@ export const PostCard: React.FC<PostCardProps> = ({ post, compact = false }) => 
           aria-label={isSaved ? 'Remove from saved' : 'Save post'}
           className={`p-2 rounded-[10px] transition-colors cursor-pointer ${
             isSaved
-              ? 'text-[#347A5A] bg-[var(--bg-sage)]'
+              ? 'text-[var(--t-500)] bg-[var(--bg-sage)]'
               : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
           }`}
         >
@@ -255,7 +255,7 @@ export const PostCard: React.FC<PostCardProps> = ({ post, compact = false }) => 
                       <div className="flex items-center gap-2 text-xs">
                         <Link
                           to={`/profile/${commenter.username}`}
-                          className="font-semibold text-[var(--text-primary)] hover:text-[#347A5A]"
+                          className="font-semibold text-[var(--text-primary)] hover:text-[var(--t-500)]"
                         >
                           {commenter.name}
                         </Link>
@@ -288,13 +288,13 @@ export const PostCard: React.FC<PostCardProps> = ({ post, compact = false }) => 
               onChange={(e) => setCommentText(e.target.value)}
               placeholder="Write a thoughtful reply..."
               aria-label="Add a comment"
-              className="flex-1 min-w-0 px-3.5 py-2 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#347A5A]"
+              className="flex-1 min-w-0 px-3.5 py-2 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--t-500)]"
             />
             <button
               type="submit"
               disabled={!commentText.trim()}
               aria-label="Send comment"
-              className="p-2.5 rounded-[10px] bg-[#183D32] text-white hover:bg-[#122F26] disabled:opacity-40 transition-colors cursor-pointer shrink-0"
+              className="p-2.5 rounded-[10px] bg-[var(--t-800)] text-white hover:bg-[var(--t-900)] disabled:opacity-40 transition-colors cursor-pointer shrink-0"
             >
               <Send className="w-3.5 h-3.5" />
             </button>

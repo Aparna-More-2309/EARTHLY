@@ -32,7 +32,7 @@ const ToggleRow: React.FC<ToggleRowProps> = ({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
-        checked ? 'bg-[#347A5A]' : 'bg-[var(--border-strong)]'
+        checked ? 'bg-[var(--t-500)]' : 'bg-[var(--border-strong)]'
       }`}
     >
       <span
@@ -113,11 +113,11 @@ export const SettingsPage: React.FC = () => {
               }}
               className={`flex items-center gap-3 p-4 rounded-[12px] border text-left transition-colors cursor-pointer ${
                 settings.theme === 'light'
-                  ? 'border-[#347A5A] bg-[var(--bg-sage)]/50'
+                  ? 'border-[var(--t-500)] bg-[var(--bg-sage)]/50'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)]'
               }`}
             >
-              <Sun className="w-5 h-5 text-[#E8B85C] shrink-0" />
+              <Sun className="w-5 h-5 text-[var(--t-accent)] shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-[var(--text-primary)]">Light mode</p>
                 <p className="text-xs text-[var(--text-muted)]">Warm botanical canvas</p>
@@ -132,11 +132,11 @@ export const SettingsPage: React.FC = () => {
               }}
               className={`flex items-center gap-3 p-4 rounded-[12px] border text-left transition-colors cursor-pointer ${
                 settings.theme === 'dark'
-                  ? 'border-[#347A5A] bg-[var(--bg-sage)]/60'
+                  ? 'border-[var(--t-500)] bg-[var(--bg-sage)]/60'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)]'
               }`}
             >
-              <Moon className="w-5 h-5 text-[#4DA47B] shrink-0" />
+              <Moon className="w-5 h-5 text-[var(--t-400)] shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-[var(--text-primary)]">Dark mode</p>
                 <p className="text-xs text-[var(--text-muted)]">Deep forest night palette</p>
@@ -204,7 +204,7 @@ export const SettingsPage: React.FC = () => {
                   profileVisibility: e.target.value as 'public' | 'community' | 'connections',
                 })
               }
-              className="w-full sm:w-72 px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full sm:w-72 px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
             >
               <option value="public">Everyone on Earthly</option>
               <option value="community">Shared community members only</option>

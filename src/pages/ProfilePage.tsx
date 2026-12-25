@@ -151,7 +151,7 @@ export const ProfilePage: React.FC = () => {
               <span className="text-sm text-[var(--text-muted)]">@{profileUser.username}</span>
             </div>
 
-            <p className="mt-0.5 text-sm font-medium text-[#347A5A]">{profileUser.role}</p>
+            <p className="mt-0.5 text-sm font-medium text-[var(--t-500)]">{profileUser.role}</p>
 
             <p className="mt-3 text-[15px] leading-relaxed text-[var(--text-secondary)] max-w-2xl">
               {profileUser.bio}
@@ -196,7 +196,7 @@ export const ProfilePage: React.FC = () => {
               <p className="text-xs text-[var(--text-muted)] mt-0.5">Events organized</p>
             </div>
             <div>
-              <p className="font-display text-xl font-bold text-[#347A5A] tabular-nums">
+              <p className="font-display text-xl font-bold text-[var(--t-500)] tabular-nums">
                 {profileUser.hoursContributed} hrs
               </p>
               <p className="text-xs text-[var(--text-muted)] mt-0.5">Community hours</p>
@@ -219,7 +219,7 @@ export const ProfilePage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-3.5 py-2 rounded-[10px] text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                   activeTab === tab.id
-                    ? 'bg-[var(--bg-sage)] text-[#183D32] dark:text-[#E7F0E9] font-semibold'
+                    ? 'bg-[var(--bg-sage)] text-[var(--t-800)] dark:text-[var(--t-50)] font-semibold'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
                 }`}
               >
@@ -298,7 +298,7 @@ export const ProfilePage: React.FC = () => {
                 Real-world events, drives, and communities {profileUser.name.split(' ')[0]} participates in.
               </p>
             </div>
-            <Award className="w-5 h-5 text-[#E8B85C] shrink-0" />
+            <Award className="w-5 h-5 text-[var(--t-accent)] shrink-0" />
           </div>
 
           <div className="divide-y divide-[var(--border-subtle)]">
@@ -309,7 +309,7 @@ export const ProfilePage: React.FC = () => {
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 py-3.5 first:pt-0 last:pb-0 group"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[#347A5A] transition-colors">
+                  <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--t-500)] transition-colors">
                     {item.title}
                   </p>
                   <p className="text-xs text-[var(--text-muted)] mt-0.5">{item.detail}</p>

@@ -44,12 +44,12 @@ export const CommunityCard: React.FC<CommunityCardProps> = ({
               <div className="min-w-0">
                 <Link
                   to={`/communities/${community.id}`}
-                  className="block font-display font-bold text-[16px] text-[var(--text-primary)] group-hover:text-[#347A5A] transition-colors truncate"
+                  className="block font-display font-bold text-[16px] text-[var(--text-primary)] group-hover:text-[var(--t-500)] transition-colors truncate"
                 >
                   {community.name}
                 </Link>
                 <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
-                  <span className="text-[#347A5A] font-medium">{community.category}</span>
+                  <span className="text-[var(--t-500)] font-medium">{community.category}</span>
                   <span className="mx-1.5" aria-hidden="true">·</span>
                   <span>{community.weeklyActivity}</span>
                 </p>

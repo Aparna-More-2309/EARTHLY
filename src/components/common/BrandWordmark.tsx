@@ -19,11 +19,11 @@ export const BrandWordmark: React.FC<BrandWordmarkProps> = ({
   return (
     <span
       className={`font-display font-extrabold tracking-[-0.035em] leading-none select-none whitespace-nowrap shrink-0 ${sizeClass} ${
-        inverted ? 'text-white' : 'text-[#183D32] dark:text-[#E7F0E9]'
+        inverted ? 'text-white' : 'text-[var(--t-800)] dark:text-[var(--t-50)]'
       }`}
     >
       earthly
-      <span className="text-[#347A5A] dark:text-[#E8B85C]">.</span>
+      <span className="text-[var(--t-500)] dark:text-[var(--t-accent)]">.</span>
     </span>
   );
 };

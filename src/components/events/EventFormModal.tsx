@@ -137,7 +137,7 @@ export const EventFormModal: React.FC = () => {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Sunday Park Seed Swap & Sketching"
-            className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+            className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
             required
           />
         </div>
@@ -150,7 +150,7 @@ export const EventFormModal: React.FC = () => {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as CategoryName)}
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
             >
               {CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -166,7 +166,7 @@ export const EventFormModal: React.FC = () => {
             <select
               value={communityId}
               onChange={(e) => setCommunityId(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
             >
               <option value="">Independent community meetup</option>
               {communities.map((c) => (
@@ -187,7 +187,7 @@ export const EventFormModal: React.FC = () => {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="What will participants do, what should they bring, and who is welcome?"
-            className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A] resize-none"
+            className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)] resize-none"
             required
           />
         </div>
@@ -201,7 +201,7 @@ export const EventFormModal: React.FC = () => {
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
               required
             />
           </div>
@@ -213,7 +213,7 @@ export const EventFormModal: React.FC = () => {
               type="time"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
               required
             />
           </div>
@@ -225,7 +225,7 @@ export const EventFormModal: React.FC = () => {
               type="time"
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
               required
             />
           </div>
@@ -241,7 +241,7 @@ export const EventFormModal: React.FC = () => {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="e.g. Empress Botanical Garden Main Gate"
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
               required
             />
           </div>
@@ -254,7 +254,7 @@ export const EventFormModal: React.FC = () => {
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="Pune"
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
               required
             />
           </div>
@@ -271,7 +271,7 @@ export const EventFormModal: React.FC = () => {
               max={500}
               value={maxParticipants}
               onChange={(e) => setMaxParticipants(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A] tabular-nums"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)] tabular-nums"
               required
             />
           </div>
@@ -285,7 +285,7 @@ export const EventFormModal: React.FC = () => {
                 value={coverImage.startsWith('data:') ? '' : coverImage}
                 onChange={(e) => setCoverImage(e.target.value)}
                 placeholder="Paste image URL or upload"
-                className="flex-1 min-w-0 px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+                className="flex-1 min-w-0 px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
               />
               <label className="inline-flex items-center justify-center px-3 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer shrink-0">
                 <ImagePlus className="w-4 h-4" />

@@ -34,13 +34,13 @@ export const EventCard: React.FC<EventCardProps> = ({ event, showAction = true }
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-            <span className="font-medium text-[#347A5A]">{event.category}</span>
+            <span className="font-medium text-[var(--t-500)]">{event.category}</span>
             <span aria-hidden="true">·</span>
             <span>{event.city}</span>
           </div>
 
           <Link to={`/events/${event.id}`} className="block mt-1.5">
-            <h3 className="font-display text-[17px] font-bold text-[var(--text-primary)] group-hover:text-[#347A5A] transition-colors leading-snug line-clamp-2">
+            <h3 className="font-display text-[17px] font-bold text-[var(--text-primary)] group-hover:text-[var(--t-500)] transition-colors leading-snug line-clamp-2">
               {event.title}
             </h3>
           </Link>
