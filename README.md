@@ -84,7 +84,7 @@ Changes you make while clicking around (joining, registering, posting) **persist
 
 ```
 EARTHLY/
-├── index.html                  # HTML shell, fonts (DM Sans, Plus Jakarta Sans), meta tags
+├── index.html                  # HTML shell, fonts (Bricolage Grotesque, Manrope), meta tags
 ├── vite.config.ts              # Vite + React + Tailwind plugins
 ├── package.json
 └── src/
@@ -166,7 +166,8 @@ Defined in `src/App.tsx`.
 
 | URL | Page file | Uses AppShell? | Right sidebar? | Purpose |
 |---|---|---|---|---|
-| `/` | `LandingPage.tsx` | No (own nav & footer) | – | Public marketing page |
+| `/` | `LandingPage.tsx` | No (logo + theme button only) | – | Public landing page |
+| `/auth` | `AuthPage.tsx` | No | – | Log in / sign up with email and password (prototype: no backend yet) |
 | `/home` | `HomePage.tsx` | ✅ | ✅ | Personal feed + post composer |
 | `/explore` | `ExplorePage.tsx` | ✅ | ✅ | Search across communities, people, events (`?q=` in URL) |
 | `/events` | `EventsPage.tsx` | ✅ (ticker hidden) | – | Browse & filter all events |
@@ -181,9 +182,8 @@ Defined in `src/App.tsx`.
 
 ```mermaid
 flowchart LR
-    L["/ Landing"] -->|Join / Get started| H["/home"]
-    L -->|Browse events| E["/events"]
-    L -->|Communities| C["/communities"]
+    L["/ Landing"] -->|Get started| A["/auth"]
+    A -->|Log in / Sign up| H["/home"]
     H <--> X["/explore"]
     H <--> E
     H <--> C
@@ -223,7 +223,7 @@ Every logged-in page is wrapped in `<AppShell>`:
 
 | Piece | File | What it does |
 |---|---|---|
-| **TopNavbar** | `layout/TopNavbar.tsx` | Main navigation. The active tab has a pill that slides (`motion` `layoutId`). **+ Create Event** opens the global event modal. The bell shows the unread count and links to `/notifications`. The avatar menu has Profile, Settings and Overview (`/`). The tab links are hidden below the `md` breakpoint (phones use the bottom bar). |
+| **TopNavbar** | `layout/TopNavbar.tsx` | Main navigation. Includes the **theme button** (Nature / Animal / Aqua). The active tab has a pill that slides (`motion` `layoutId`). **+ Create Event** opens the global event modal. The bell shows the unread count and links to `/notifications`. The avatar menu has Profile, Settings and Overview (`/`). The tab links are hidden below the `md` breakpoint (phones use the bottom bar). |
 | **UpcomingEventsTicker** | `layout/UpcomingEventsTicker.tsx` | The 8 soonest events, sorted by date, in an endless scrolling strip. Shows "N spots left" when 15 or fewer remain. Clicking an event opens its detail page; clicking the label opens `/events`. Hidden on `/events`. |
 | **RightSidebar** | `layout/RightSidebar.tsx` | Only on pages that pass `showRightSidebar` (Home, Explore, Profile, Notifications), and only on very wide screens. Contains *Suggested Communities* (Join), *People to Connect With* (Connect) and *Trending Locally* (links to `/explore?q=…`). |
 | **MobileBottomNav** | `layout/MobileNavbar.tsx` | Floating tab bar on phones with a sliding active pill. |
@@ -237,20 +237,31 @@ Every logged-in page is wrapped in `<AppShell>`:
 Each page below lists its **purpose**, the **sections and tabs** on it, the **data it reads**, the **actions it can trigger** and **where it links to**.
 
 ### 8.1 Landing page — `/` (`LandingPage.tsx`)
-**Purpose:** explain EARTHLY in 5 seconds to a first-time visitor and get them to join or browse.
+**Purpose:** explain EARTHLY in 5 seconds and send the visitor to sign up. It deliberately doesn't list events or communities.
 
 | Section | Behaviour |
 |---|---|
-| Floating nav | Links to *How it works* (`#how`), Communities and Events, plus Log in / Join (both go to `/home` for now). On mobile it collapses into a ☰ menu. A thin progress bar across the top shows how far down the page you've scrolled. |
-| Hero | Headline with a rotating phrase ("Plant trees / Clean lakes / …"), falling-leaf animation, moving background blobs, a photo that moves at a different speed when you scroll, floating info cards and a spinning badge. CTAs: **Get started** → `/home`, **Browse events** → `/events`. |
-| Activity marquee | A tilted band of activity names scrolling endlessly. |
+| Header | **No navbar.** Only the `earthly.` logo (top left) and, in the top-right corner level with the logo, the spinning circular badge, which **is the theme button** (`<ThemeSwitcher variant="badge" />`). Clicking it opens the theme menu below it; its centre icon and circling text change with the theme. On this page, clicking the logo **scrolls smoothly back to the top**. Inside the app, the logo goes to `/home`. |
+| Hero | All-caps headline with a rotating phrase that changes per theme, themed particles, and a photo that moves at a different speed on scroll (no floating cards on it). **Get started** is the only button, and it opens `/auth`. |
+| Activity marquee | A straight band of themed activity words, scrolling endlessly. |
 | Stats | 4 cards that count up when scrolled into view. ⚠️ These are placeholder numbers. |
-| How it works (`#how`) | 4 steps (Discover → Connect → Participate → Make it count), revealed one by one as you scroll. |
-| Featured communities | Communities with `featured: true`, shown as cards that tilt towards the cursor. |
-| Step outside | The first 6 events in an auto-scrolling carousel with "how full" bars. |
-| Principles strip, CTA, footer | Scrolling principles, an animated gradient call-to-action and a large outline wordmark. Footer links that aren't built yet show an "upcoming launch" toast. |
+| How it works (`#how`) | Left: **FROM SCROLLING, / TO SHOWING UP.** on two lines. Right: a 2×2 grid — **1 Discover**, **2 Connect** on top; **4 Make it count** under 1 and **3 Participate** under 2. Each card has a giant watermark number with its title on top. A line draws 1 → 2 → 3 → 4, and a dashed arrow from 4 back to 1 shows the loop. While the grid is on screen the cards fill with colour one after another in flow order, each from its own direction (1 and 2 from the left, 3 from the top, 4 from the right), then clear and repeat. Hovering a card fills it too. |
+| Footer | Contact, Privacy, Terms and social links (each shows an "upcoming launch" toast), plus a large outline wordmark. |
 
-**Reads:** `communities`, `events`. **Actions:** `showToast` only.
+**Cursor effects** (`components/common/CursorEffects.tsx`, on the landing and auth pages): a short fading trail behind the cursor in every theme, plus a theme extra:
+- **Nature:** leaves burst out where you click.
+- **Animal:** paw prints follow the cursor and fade slowly.
+- **Aqua:** clicking empty background (not text, images or buttons) drops water: a train of light crests and darker troughs spreads out, slowing and fading with distance, followed by a weaker rebound wave. A few splash droplets arc up and make small ripples where they land.
+
+The effects are drawn on a single canvas that sits **behind** the page content (content sections use `relative z-10`), so they never cover text, images or buttons, and never block clicks. They're off for touch trails and for users who prefer reduced motion.
+
+### 8.1b Auth — `/auth` (`AuthPage.tsx`)
+- **Log in / Sign up toggle.** Sign up adds a **Name** field.
+- **Fields:** email and password, with a show/hide eye button.
+- **Validation:** the email must be valid and the password at least 8 characters. Errors appear under each field.
+- **On submit:** it shows a short loading state, a toast, and then opens `/home`.
+- ⚠️ **Prototype only.** Nothing is sent or stored, and the password is cleared after submit. The backend will replace `handleSubmit` with `POST /auth/login` or `POST /auth/signup`.
+- The right-hand panel shows the theme's photo and particles. The logo returns to `/`.
 
 ### 8.2 Home — `/home` (`HomePage.tsx`)
 **Purpose:** the logged-in user's daily starting point.
@@ -340,7 +351,7 @@ Each page below lists its **purpose**, the **sections and tabs** on it, the **da
 | Section | Options |
 |---|---|
 | Account header | Your name; **Log out** (currently just returns to `/` with a toast) |
-| Appearance | **Light / Dark** theme (adds the `.dark` class to `<html>`); **Compact feed** |
+| Appearance | **Light / Dark** mode (adds the `.dark` class to `<html>`); **Compact feed**. Colour theme (Nature / Animal / Aqua) is picked from the navbar's theme button |
 | Notification preferences | Event reminders, community updates, connection requests, email notifications |
 | Privacy | Profile visibility (public / community / connections), show location, allow event invites |
 | Session & prototype data | **Reset prototype data** (`resetDemoData`) restores the seed data |
@@ -582,18 +593,35 @@ These are deliberate shortcuts or open questions. Fix them before calling anythi
 
 ## 14. Design system and motion
 
+### Colour themes: Nature, Animal, Aqua
+
+The **theme button** in both navbars (`components/common/ThemeSwitcher.tsx`) switches between three themes. The choice is saved in `settings.colorTheme`, and `AppContext` writes it to `<html data-theme="…">`.
+
+| Theme | Palette | Graphics (`ThemeParticles`) | Content changes (`src/theme/themes.ts`) |
+|---|---|---|---|
+| 🌿 **Nature** (default) | Greens and light greens | Falling leaves | Plant photo, "Plant trees / Grow gardens…", leaf motifs |
+| 🐾 **Animal** | Warm brown, caramel, sunny yellow | Paw prints appearing and fading | Shelter-dog photo, "Foster pets / Feed strays…", paw motifs |
+| 🌊 **Aqua** | Ocean blues and turquoise | Rising bubbles, animated waves (`WaveBand`) | Lake-cleanup photo, "Clean lakes / Save oceans…", droplet motifs |
+
+**How it works:**
+- **Colours:** every themed colour is a CSS variable. `--t-900 … --t-50` is the theme's colour scale from dark to light, and `--t-accent` is its highlight colour. Each `[data-theme="…"]` block in `index.css` sets its own values, and dark mode has per-theme versions too.
+- **Use the variables, not hex codes:** write `bg-[var(--t-500)]` or `text-[var(--t-800)]`. A hard-coded `#347A5A` won't change with the theme.
+- **Graphics and text:** icons, particles, the hero image, rotating words and marquee words come from `THEMES` in `src/theme/themes.ts`. Read them with `useColorTheme()`.
+- **Exceptions:** semantic colours (red for errors and warnings) and the generated cover artwork in `MediaCover` stay the same in every theme on purpose.
+- **Adding a theme:** add an entry to `ColorTheme`, `THEMES` and `THEME_ORDER`, and add a `[data-theme="new"]` palette block in `index.css`.
+
 **Colour tokens** (`src/index.css`, switched automatically in dark mode):
 
 | Token | Light | Use |
 |---|---|---|
-| `--brand-deep` | `#183D32` | Primary buttons, active nav pill |
-| `--brand-primary` | `#347A5A` | Links, accents |
-| `--accent-warm` | `#E8B85C` | Highlights, CTA on dark backgrounds |
+| `--t-800` / `--brand-deep` | `#183D32` (Nature) | Primary buttons, active nav pill |
+| `--t-500` / `--brand-primary` | `#347A5A` (Nature) | Links, accents |
+| `--t-accent` / `--accent-warm` | `#B5E37A` (Nature) | Highlights, CTA on dark backgrounds |
 | `--accent-coral` | `#E88976` | Badges, warnings |
 | `--bg-canvas` / `--bg-surface` / `--bg-subtle` / `--bg-sage` | – | Page / card / muted / green-tint backgrounds |
 | `--text-primary` / `--text-secondary` / `--text-muted` | – | Text hierarchy |
 
-**Fonts:** *Plus Jakarta Sans* for headings (`font-display`), *DM Sans* for body text.
+**Fonts:** *Bricolage Grotesque* (`font-display`, all `h1`–`h4`) for bold keywords. `h1` and `h2` are automatically **UPPERCASE**. *Manrope* is used for body text, and `font-subtle` (Manrope 300) is for the quieter supporting lines.
 
 **Reusable motion utilities** (in `index.css`):
 

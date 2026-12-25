@@ -16,6 +16,7 @@ import {
 import { useApp } from '../../context/AppContext';
 import { BrandWordmark } from '../common/BrandWordmark';
 import { Avatar } from '../common/Avatar';
+import { ThemeSwitcher } from '../common/ThemeSwitcher';
 
 const NAV_ITEMS = [
   { to: '/home', label: 'Home', icon: Home },
@@ -64,7 +65,7 @@ export const TopNavbar: React.FC = () => {
         transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
         className={`max-w-[1320px] mx-auto glass rounded-[20px] border transition-all duration-300 ${
           scrolled
-            ? 'border-[var(--border-strong)] shadow-[0_12px_32px_-18px_rgba(24,61,50,0.45)]'
+            ? 'border-[var(--border-strong)] shadow-[0_12px_32px_-18px_color-mix(in_srgb,var(--t-800)_45%,transparent)]'
             : 'border-[var(--border-subtle)]'
         }`}
       >
@@ -86,14 +87,14 @@ export const TopNavbar: React.FC = () => {
                   to={to}
                   className={`relative px-3.5 lg:px-4 py-2 rounded-[11px] text-[13.5px] font-medium whitespace-nowrap transition-colors ${
                     active
-                      ? 'text-white dark:text-[#101613]'
+                      ? 'text-white dark:text-[var(--t-ink)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      className="absolute inset-0 rounded-[11px] bg-[#183D32] dark:bg-[#E8B85C]"
+                      className="absolute inset-0 rounded-[11px] bg-[var(--t-800)] dark:bg-[var(--t-accent)]"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
@@ -112,12 +113,14 @@ export const TopNavbar: React.FC = () => {
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setCreateEventOpen(true)}
-              className="group inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-[12px] bg-[#347A5A] hover:bg-[#296348] text-white text-[13px] font-semibold cursor-pointer shadow-[0_8px_20px_-10px_rgba(52,122,90,0.8)]"
+              className="group inline-flex items-center gap-1.5 h-10 px-3 sm:px-4 rounded-[12px] bg-[var(--t-500)] hover:bg-[var(--t-600)] text-white text-[13px] font-semibold cursor-pointer shadow-[0_8px_20px_-10px_color-mix(in_srgb,var(--t-500)_80%,transparent)]"
             >
               <Plus className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
               <span className="hidden sm:inline">Create Event</span>
               <span className="sm:hidden">Event</span>
             </motion.button>
+
+            <ThemeSwitcher />
 
             <Link
               to="/notifications"

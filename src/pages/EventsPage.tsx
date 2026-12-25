@@ -98,7 +98,7 @@ export const EventsPage: React.FC = () => {
           aria-label="Filter by city"
           value={city}
           onChange={(e) => setCity(e.target.value)}
-          className="md:col-span-3 px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+          className="md:col-span-3 px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
         >
           {cities.map((c) => (
             <option key={c} value={c}>
@@ -111,7 +111,7 @@ export const EventsPage: React.FC = () => {
           aria-label="Filter by date"
           value={dateFilter}
           onChange={(e) => setDateFilter(e.target.value as DateFilter)}
-          className="md:col-span-3 px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+          className="md:col-span-3 px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
         >
           <option value="all">All upcoming dates</option>
           <option value="dec">December 2026</option>
@@ -131,7 +131,7 @@ export const EventsPage: React.FC = () => {
               onClick={() => setCategory(cat)}
               className={`px-3.5 py-2 rounded-[10px] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
                 active
-                  ? 'bg-[#183D32] text-white border-[#183D32] dark:bg-[#347A5A] dark:border-[#347A5A]'
+                  ? 'bg-[var(--t-800)] text-white border-[var(--t-800)] dark:bg-[var(--t-500)] dark:border-[var(--t-500)]'
                   : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
               }`}
             >

@@ -21,15 +21,15 @@ export const ToastContainer: React.FC = () => {
             : CheckCircle2;
         const iconColor =
           toast.tone === 'warning'
-            ? 'text-[#E8B85C]'
+            ? 'text-[var(--t-accent)]'
             : toast.tone === 'info'
-            ? 'text-[#6CA68B]'
-            : 'text-[#6CC497]';
+            ? 'text-[var(--t-400)]'
+            : 'text-[var(--t-400)]';
 
         return (
           <div
             key={toast.id}
-            className="flex items-center justify-between gap-3 px-4 py-3 rounded-[12px] bg-[#183D32] text-white shadow-lg border border-white/10 text-sm"
+            className="flex items-center justify-between gap-3 px-4 py-3 rounded-[12px] bg-[var(--t-800)] text-white shadow-lg border border-white/10 text-sm"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <Icon className={`w-4 h-4 shrink-0 ${iconColor}`} />

@@ -78,7 +78,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
               required
             />
           </div>
@@ -90,7 +90,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
               required
             />
           </div>
@@ -105,7 +105,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               type="text"
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
             />
           </div>
           <div>
@@ -116,7 +116,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               type="text"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
             />
           </div>
         </div>
@@ -129,7 +129,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
             rows={3}
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A] resize-none"
+            className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)] resize-none"
           />
         </div>
 
@@ -142,7 +142,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
             value={interestsText}
             onChange={(e) => setInterestsText(e.target.value)}
             placeholder="Urban Gardening, Heritage Walks, Cycling"
-            className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#347A5A]"
+            className="w-full px-3.5 py-2.5 text-sm rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--t-500)]"
           />
         </div>
 

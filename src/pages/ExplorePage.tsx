@@ -138,7 +138,7 @@ export const ExplorePage: React.FC = () => {
               onClick={() => setSelectedCategory(category)}
               className={`px-3.5 py-2 rounded-[10px] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
                 active
-                  ? 'bg-[#183D32] text-white border-[#183D32] dark:bg-[#347A5A] dark:border-[#347A5A]'
+                  ? 'bg-[var(--t-800)] text-white border-[var(--t-800)] dark:bg-[var(--t-500)] dark:border-[var(--t-500)]'
                   : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -170,7 +170,7 @@ export const ExplorePage: React.FC = () => {
                 </h2>
                 <Link
                   to="/communities"
-                  className="text-xs font-medium text-[#347A5A] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-medium text-[var(--t-500)] hover:underline inline-flex items-center gap-1"
                 >
                   All communities
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -211,7 +211,7 @@ export const ExplorePage: React.FC = () => {
                               size="md"
                             />
                             <div className="min-w-0">
-                              <p className="font-display font-bold text-[15px] text-[var(--text-primary)] group-hover:text-[#347A5A] truncate">
+                              <p className="font-display font-bold text-[15px] text-[var(--text-primary)] group-hover:text-[var(--t-500)] truncate">
                                 {person.name}
                               </p>
                               <p className="text-xs text-[var(--text-muted)] truncate">
@@ -274,7 +274,7 @@ export const ExplorePage: React.FC = () => {
                       </p>
                       <p className="text-xs text-[var(--text-muted)] mt-0.5">{act.city}</p>
                     </div>
-                    <span className="text-xs font-medium text-[#347A5A] tabular-nums whitespace-nowrap">
+                    <span className="text-xs font-medium text-[var(--t-500)] tabular-nums whitespace-nowrap">
                       {act.sessions}
                     </span>
                   </button>
@@ -292,7 +292,7 @@ export const ExplorePage: React.FC = () => {
                 </h2>
                 <Link
                   to="/events"
-                  className="text-xs font-medium text-[#347A5A] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-medium text-[var(--t-500)] hover:underline inline-flex items-center gap-1"
                 >
                   All events
                   <ArrowRight className="w-3.5 h-3.5" />

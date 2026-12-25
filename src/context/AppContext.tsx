@@ -38,6 +38,7 @@ const DEFAULT_SETTINGS: UserSettings = {
   showLocation: true,
   allowEventInvites: true,
   theme: 'light',
+  colorTheme: 'nature',
   compactFeed: false,
 };
 
@@ -180,6 +181,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       rootEl.classList.remove('dark');
     }
   }, [state.settings.theme]);
+
+  // Apply colour theme (nature / animal / aqua) via data-theme on <html>
+  useEffect(() => {
+    document.documentElement.dataset.theme = state.settings.colorTheme;
+  }, [state.settings.colorTheme]);
 
   const showToast = (message: string, tone: ToastMessage['tone'] = 'success') => {
     const id = `toast_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;

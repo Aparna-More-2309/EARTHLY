@@ -48,7 +48,7 @@ export const RightSidebar: React.FC = () => {
             </h2>
             <Link
               to="/communities"
-              className="text-xs font-medium text-[#347A5A] hover:underline whitespace-nowrap"
+              className="text-xs font-medium text-[var(--t-500)] hover:underline whitespace-nowrap"
             >
               Browse
             </Link>
@@ -69,7 +69,7 @@ export const RightSidebar: React.FC = () => {
                       {community.logoInitials}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[#347A5A] truncate leading-tight">
+                      <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--t-500)] truncate leading-tight">
                         {community.name}
                       </p>
                       <p className="text-xs text-[var(--text-muted)] tabular-nums truncate mt-0.5">
@@ -98,7 +98,7 @@ export const RightSidebar: React.FC = () => {
             </h2>
             <Link
               to="/explore"
-              className="text-xs font-medium text-[#347A5A] hover:underline whitespace-nowrap"
+              className="text-xs font-medium text-[var(--t-500)] hover:underline whitespace-nowrap"
             >
               More
             </Link>
@@ -119,7 +119,7 @@ export const RightSidebar: React.FC = () => {
                       size="sm"
                     />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[#347A5A] truncate leading-tight">
+                      <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--t-500)] truncate leading-tight">
                         {person.name}
                       </p>
                       <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
@@ -155,7 +155,7 @@ export const RightSidebar: React.FC = () => {
                 }
                 className="w-full flex items-center justify-between py-2.5 first:pt-0 last:pb-0 text-left group cursor-pointer"
               >
-                <span className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[#347A5A] transition-colors">
+                <span className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--t-500)] transition-colors">
                   {topic.label}
                 </span>
                 <span className="text-xs text-[var(--text-muted)] tabular-nums">

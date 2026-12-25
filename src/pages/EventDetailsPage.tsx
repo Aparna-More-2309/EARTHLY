@@ -104,7 +104,7 @@ export const EventDetailsPage: React.FC = () => {
         <div className="lg:col-span-8 space-y-6">
           <div>
             <p className="text-sm text-[var(--text-muted)]">
-              <span className="font-semibold text-[#347A5A]">{event.category}</span>
+              <span className="font-semibold text-[var(--t-500)]">{event.category}</span>
               <span className="mx-2" aria-hidden="true">·</span>
               <span>{event.city}</span>
             </p>
@@ -128,7 +128,7 @@ export const EventDetailsPage: React.FC = () => {
                 />
                 <div>
                   <p className="text-xs text-[var(--text-muted)]">Organized by</p>
-                  <p className="font-display font-semibold text-[15px] text-[var(--text-primary)] group-hover:text-[#347A5A]">
+                  <p className="font-display font-semibold text-[15px] text-[var(--text-primary)] group-hover:text-[var(--t-500)]">
                     {organizer.name}
                   </p>
                 </div>
@@ -178,7 +178,7 @@ export const EventDetailsPage: React.FC = () => {
                     key={item}
                     className="flex items-start gap-2.5 text-[15px] text-[var(--text-secondary)]"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#347A5A] shrink-0 mt-1" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--t-500)] shrink-0 mt-1" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -227,7 +227,7 @@ export const EventDetailsPage: React.FC = () => {
           <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-[16px] space-y-5">
             <div className="space-y-3.5 text-sm">
               <div className="flex items-start gap-3">
-                <Calendar className="w-4 h-4 text-[#347A5A] mt-0.5 shrink-0" />
+                <Calendar className="w-4 h-4 text-[var(--t-500)] mt-0.5 shrink-0" />
                 <div>
                   <p className="font-semibold text-[var(--text-primary)]">
                     {event.displayDate}
@@ -237,7 +237,7 @@ export const EventDetailsPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-[#347A5A] mt-0.5 shrink-0" />
+                <Clock className="w-4 h-4 text-[var(--t-500)] mt-0.5 shrink-0" />
                 <div>
                   <p className="font-semibold text-[var(--text-primary)] tabular-nums">
                     {event.startTime} – {event.endTime}
@@ -247,7 +247,7 @@ export const EventDetailsPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#347A5A] mt-0.5 shrink-0" />
+                <MapPin className="w-4 h-4 text-[var(--t-500)] mt-0.5 shrink-0" />
                 <div>
                   <p className="font-semibold text-[var(--text-primary)]">
                     {event.location}
@@ -271,14 +271,14 @@ export const EventDetailsPage: React.FC = () => {
               <div className="h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
                 <div
                   style={{ width: `${fillPercent}%` }}
-                  className="h-full rounded-full bg-[#347A5A] transition-all duration-300"
+                  className="h-full rounded-full bg-[var(--t-500)] transition-all duration-300"
                 />
               </div>
             </div>
 
             {isRegistered ? (
               <div className="space-y-3">
-                <div className="p-3.5 rounded-[12px] bg-[var(--bg-sage)] text-[#183D32] dark:text-[#E7F0E9] text-sm">
+                <div className="p-3.5 rounded-[12px] bg-[var(--bg-sage)] text-[var(--t-800)] dark:text-[var(--t-50)] text-sm">
                   <p className="font-semibold flex items-center gap-1.5">
                     <Check className="w-4 h-4" />
                     Registered

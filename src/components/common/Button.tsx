@@ -11,13 +11,13 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#183D32] text-white hover:bg-[#122F26] dark:bg-[#347A5A] dark:hover:bg-[#2B664B] border border-transparent',
+    'bg-[var(--t-800)] text-white hover:bg-[var(--t-900)] dark:bg-[var(--t-500)] dark:hover:bg-[var(--t-600)] border border-transparent',
   secondary:
-    'bg-[#347A5A] text-white hover:bg-[#296348] border border-transparent',
+    'bg-[var(--t-500)] text-white hover:bg-[var(--t-600)] border border-transparent',
   outline:
     'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]',
   subtle:
-    'bg-[#E7F0E9] text-[#183D32] hover:bg-[#DAE7DD] dark:bg-[#1E3329] dark:text-[#DCECE0] dark:hover:bg-[#254033] border border-transparent',
+    'bg-[var(--t-50)] text-[var(--t-800)] hover:bg-[var(--t-100)] dark:bg-[var(--t-dark-tint)] dark:text-[var(--t-100)] dark:hover:bg-[var(--t-dark-tint-2)] border border-transparent',
   ghost:
     'bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] border border-transparent',
   danger:
@@ -42,7 +42,7 @@ export const Button: React.FC<ButtonProps> = ({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#347A5A] disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${
+      className={`inline-flex items-center justify-center gap-2 font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t-500)] disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${
         fullWidth ? 'w-full' : ''
       } ${className}`}
       {...props}

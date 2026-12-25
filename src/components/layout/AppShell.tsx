@@ -5,6 +5,7 @@ import { TopNavbar } from './TopNavbar';
 import { UpcomingEventsTicker } from './UpcomingEventsTicker';
 import { RightSidebar } from './RightSidebar';
 import { MobileBottomNav } from './MobileNavbar';
+import { ThemeParticles } from '../common/ThemeParticles';
 
 interface AppShellProps {
   showRightSidebar?: boolean;
@@ -21,11 +22,12 @@ export const AppShell: React.FC<AppShellProps> = ({
     <div className="relative min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Soft ambient blobs for depth */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden -z-0">
-        <div className="absolute -top-40 -left-32 w-[420px] h-[420px] bg-[#347A5A]/10 blur-3xl animate-blob" />
+        <div className="absolute -top-40 -left-32 w-[420px] h-[420px] bg-[var(--t-500)]/10 blur-3xl animate-blob" />
         <div
-          className="absolute top-1/3 -right-40 w-[460px] h-[460px] bg-[#E8B85C]/10 blur-3xl animate-blob"
+          className="absolute top-1/3 -right-40 w-[460px] h-[460px] bg-[var(--t-accent)]/10 blur-3xl animate-blob"
           style={{ animationDelay: '-6s' }}
         />
+        <ThemeParticles count={8} className="opacity-50" />
       </div>
 
       <TopNavbar />

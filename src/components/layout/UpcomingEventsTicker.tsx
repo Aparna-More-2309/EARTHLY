@@ -20,11 +20,11 @@ export const UpcomingEventsTicker: React.FC = () => {
       <div className="flex items-stretch rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
         <Link
           to="/events"
-          className="group shrink-0 flex items-center gap-2.5 pl-4 pr-4 sm:pr-5 bg-[#183D32] text-white"
+          className="group shrink-0 flex items-center gap-2.5 pl-4 pr-4 sm:pr-5 bg-[var(--t-800)] text-white"
         >
           <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-[#E8B85C] animate-ping-soft" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#E8B85C]" />
+            <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--t-accent)] animate-ping-soft" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--t-accent)]" />
           </span>
           <span className="font-display text-[13px] font-bold whitespace-nowrap">
             Upcoming<span className="hidden sm:inline"> Events</span>
@@ -43,7 +43,7 @@ export const UpcomingEventsTicker: React.FC = () => {
                 className="group flex items-center gap-3 pl-1.5 pr-4 py-1.5 rounded-[12px] hover:bg-[var(--bg-subtle)] transition-colors"
               >
                 <span className="w-10 h-10 shrink-0 rounded-[10px] bg-[var(--bg-sage)] flex flex-col items-center justify-center leading-none">
-                  <span className="text-[9px] font-semibold uppercase text-[#347A5A]">
+                  <span className="text-[9px] font-semibold uppercase text-[var(--t-500)]">
                     {month ?? weekday}
                   </span>
                   <span className="font-display text-[15px] font-extrabold text-[var(--text-primary)] tabular-nums">
@@ -51,7 +51,7 @@ export const UpcomingEventsTicker: React.FC = () => {
                   </span>
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[13px] font-semibold text-[var(--text-primary)] group-hover:text-[#347A5A] whitespace-nowrap">
+                  <span className="block text-[13px] font-semibold text-[var(--text-primary)] group-hover:text-[var(--t-500)] whitespace-nowrap">
                     {event.title}
                   </span>
                   <span className="flex items-center gap-2 text-[11.5px] text-[var(--text-muted)] whitespace-nowrap">

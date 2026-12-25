@@ -96,7 +96,7 @@ export const CommunityDetailsPage: React.FC = () => {
               >
                 {isMember ? (
                   <>
-                    <Check className="w-4 h-4 text-[#347A5A]" />
+                    <Check className="w-4 h-4 text-[var(--t-500)]" />
                     <span>Joined · Leave</span>
                   </>
                 ) : (
@@ -108,7 +108,7 @@ export const CommunityDetailsPage: React.FC = () => {
 
           <div>
             <p className="text-xs text-[var(--text-muted)]">
-              <span className="font-semibold text-[#347A5A]">{community.category}</span>
+              <span className="font-semibold text-[var(--t-500)]">{community.category}</span>
               <span className="mx-1.5" aria-hidden="true">·</span>
               <span>@{community.handle}</span>
               <span className="mx-1.5" aria-hidden="true">·</span>
@@ -123,7 +123,7 @@ export const CommunityDetailsPage: React.FC = () => {
 
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-muted)] tabular-nums">
               <span className="inline-flex items-center gap-1.5 font-medium text-[var(--text-primary)]">
-                <Users className="w-3.5 h-3.5 text-[#347A5A]" />
+                <Users className="w-3.5 h-3.5 text-[var(--t-500)]" />
                 {community.memberCount.toLocaleString()} members
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -152,7 +152,7 @@ export const CommunityDetailsPage: React.FC = () => {
                 onClick={() => setActiveTab(item.id)}
                 className={`px-3.5 py-2 rounded-[10px] text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                   activeTab === item.id
-                    ? 'bg-[var(--bg-sage)] text-[#183D32] dark:text-[#E7F0E9] font-semibold'
+                    ? 'bg-[var(--bg-sage)] text-[var(--t-800)] dark:text-[var(--t-50)] font-semibold'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
                 }`}
               >
@@ -203,7 +203,7 @@ export const CommunityDetailsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('about')}
-                  className="text-xs font-medium text-[#347A5A] hover:underline cursor-pointer"
+                  className="text-xs font-medium text-[var(--t-500)] hover:underline cursor-pointer"
                 >
                   View all
                 </button>
@@ -222,7 +222,7 @@ export const CommunityDetailsPage: React.FC = () => {
                       size="sm"
                     />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[#347A5A] truncate">
+                      <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--t-500)] truncate">
                         {member.name}
                       </p>
                       <p className="text-xs text-[var(--text-muted)] truncate">
