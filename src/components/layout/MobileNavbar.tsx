@@ -26,7 +26,7 @@ export const MobileBottomNav: React.FC = () => {
           <NavLink
             key={to}
             to={to}
-            className={`relative flex flex-col items-center justify-center gap-0.5 my-1.5 rounded-[16px] text-[10.5px] font-medium transition-colors ${
+            className={`relative flex flex-col items-center justify-center gap-0.5 my-1.5 rounded-[16px] text-[10.5px] font-medium transition-colors duration-300 ${
               active ? 'text-white dark:text-[var(--t-ink)]' : 'text-[var(--text-muted)]'
             }`}
           >
@@ -34,7 +34,7 @@ export const MobileBottomNav: React.FC = () => {
               <motion.span
                 layoutId="mobile-nav-pill"
                 className="absolute inset-0 rounded-[16px] bg-[var(--t-800)] dark:bg-[var(--t-accent)]"
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                transition={{ type: 'spring', stiffness: 170, damping: 24, mass: 0.9 }}
               />
             )}
             <Icon className="relative w-[19px] h-[19px]" />

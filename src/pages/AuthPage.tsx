@@ -5,8 +5,7 @@ import { ArrowRight, Eye, EyeOff, Lock, Mail, User, Loader2 } from 'lucide-react
 import { useApp } from '../context/AppContext';
 import { BrandWordmark } from '../components/common/BrandWordmark';
 import { ThemeSwitcher } from '../components/common/ThemeSwitcher';
-import { ThemeParticles } from '../components/common/ThemeParticles';
-import { CursorEffects } from '../components/common/CursorEffects';
+import { AmbientBackground } from '../components/common/AmbientBackground';
 import { useColorTheme } from '../theme/useTheme';
 
 type Mode = 'login' | 'signup';
@@ -66,8 +65,8 @@ export const AuthPage: React.FC = () => {
     'w-full h-12 pl-11 pr-4 rounded-[14px] border bg-[var(--bg-surface)] text-[15px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] placeholder:font-light outline-none transition-colors focus:border-[var(--t-500)] focus:ring-4 focus:ring-[var(--t-500)]/15';
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-hidden">
-      <CursorEffects />
+    <div className="relative min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] overflow-x-hidden">
+      <AmbientBackground />
 
       {/* Logo + theme only */}
       <header className="fixed top-0 left-0 z-40 p-4 sm:p-6 flex items-center gap-3">
@@ -83,10 +82,11 @@ export const AuthPage: React.FC = () => {
 
       <div className="relative z-10 min-h-screen grid grid-cols-1 lg:grid-cols-2">
         {/* Form side */}
-        <div className="relative flex items-center justify-center px-5 sm:px-10 pt-28 pb-16">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute -top-24 -left-24 w-[440px] h-[440px] bg-[var(--t-300)]/20 blur-3xl animate-blob" />
-          </div>
+        <div
+          className={`relative flex items-center justify-center px-5 sm:px-10 ${
+            mode === 'signup' ? 'pt-20 pb-8' : 'pt-28 pb-16'
+          }`}
+        >
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -99,9 +99,9 @@ export const AuthPage: React.FC = () => {
             </p>
             <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold leading-[0.98]">
               {mode === 'login' ? (
-                <>Log in to<br /><span className="text-gradient-earth">Earthly</span></>
+                <>Log in to<br /><span className="text-[var(--t-500)]">Earthly</span></>
               ) : (
-                <>Create your<br /><span className="text-gradient-earth">account</span></>
+                <>Create your<br /><span className="text-[var(--t-500)]">account</span></>
               )}
             </h1>
             <p className="mt-4 font-subtle text-[15px] text-[var(--text-secondary)]">
@@ -117,7 +117,7 @@ export const AuthPage: React.FC = () => {
                   role="tab"
                   aria-selected={mode === m}
                   onClick={() => switchMode(m)}
-                  className={`relative h-10 rounded-[11px] text-sm font-semibold uppercase tracking-wide cursor-pointer transition-colors ${
+                  className={`relative h-12 rounded-[11px] text-sm font-semibold uppercase tracking-wide cursor-pointer transition-colors ${
                     mode === m ? 'text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -227,7 +227,7 @@ export const AuthPage: React.FC = () => {
                 disabled={submitting}
                 whileHover={{ scale: submitting ? 1 : 1.015 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative w-full h-[52px] mt-2 inline-flex items-center justify-center gap-2 rounded-[14px] bg-[var(--t-800)] dark:bg-[var(--t-500)] text-white font-display font-bold uppercase tracking-wide overflow-hidden cursor-pointer disabled:opacity-70"
+                className="group relative w-full h-14 mt-2 inline-flex items-center justify-center gap-2 rounded-[14px] bg-[var(--t-800)] dark:bg-[var(--t-500)] text-white font-display font-bold uppercase tracking-wide overflow-hidden cursor-pointer disabled:opacity-70"
               >
                 <span className="absolute inset-0 -translate-x-full group-hover:translate-x-0 bg-[var(--t-500)] transition-transform duration-500 ease-out" />
                 {submitting ? (
@@ -255,7 +255,7 @@ export const AuthPage: React.FC = () => {
         </div>
 
         {/* Visual side */}
-        <div className="relative hidden lg:block m-4 rounded-[32px] overflow-hidden">
+        <div className="relative hidden lg:block m-4 h-[calc(100svh-2rem)] rounded-[32px] overflow-hidden">
           <motion.img
             key={theme.heroImage}
             initial={{ opacity: 0, scale: 1.08 }}
@@ -266,7 +266,6 @@ export const AuthPage: React.FC = () => {
             className="absolute inset-0 w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--t-900)]/90 via-[var(--t-900)]/30 to-transparent" />
-          <ThemeParticles count={10} />
           <div className="absolute bottom-10 left-10 right-10 text-white">
             <MotifIcon className="w-8 h-8 text-[var(--t-accent)]" />
             <p className="mt-4 font-display text-4xl xl:text-5xl font-extrabold uppercase leading-[0.98]">

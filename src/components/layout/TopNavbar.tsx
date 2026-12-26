@@ -25,6 +25,9 @@ const NAV_ITEMS = [
   { to: '/communities', label: 'Communities', icon: Users },
 ];
 
+/** Set after the first mount so route changes don't replay the navbar entrance. */
+let navbarIntroPlayed = false;
+
 export const TopNavbar: React.FC = () => {
   const { currentUser, unreadNotificationsCount, setCreateEventOpen } = useApp();
   const { pathname } = useLocation();
@@ -57,10 +60,16 @@ export const TopNavbar: React.FC = () => {
 
   const isActive = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
 
+  // Each page mounts its own navbar; only play the drop-in the first time.
+  const playIntro = !navbarIntroPlayed;
+  useEffect(() => {
+    navbarIntroPlayed = true;
+  }, []);
+
   return (
     <header className="sticky top-0 z-40 px-3 sm:px-5 pt-3">
       <motion.div
-        initial={{ y: -24, opacity: 0 }}
+        initial={playIntro ? { y: -24, opacity: 0 } : false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
         className={`max-w-[1320px] mx-auto glass rounded-[20px] border transition-all duration-300 ${
@@ -85,7 +94,7 @@ export const TopNavbar: React.FC = () => {
                 <NavLink
                   key={to}
                   to={to}
-                  className={`relative px-3.5 lg:px-4 py-2 rounded-[11px] text-[13.5px] font-medium whitespace-nowrap transition-colors ${
+                  className={`relative px-3.5 lg:px-4 py-2 rounded-[11px] text-[13.5px] font-medium whitespace-nowrap transition-colors duration-300 ${
                     active
                       ? 'text-white dark:text-[var(--t-ink)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -95,7 +104,7 @@ export const TopNavbar: React.FC = () => {
                     <motion.span
                       layoutId="nav-active-pill"
                       className="absolute inset-0 rounded-[11px] bg-[var(--t-800)] dark:bg-[var(--t-accent)]"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      transition={{ type: 'spring', stiffness: 170, damping: 24, mass: 0.9 }}
                     />
                   )}
                   <span className="relative flex items-center gap-2">
