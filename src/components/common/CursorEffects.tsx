@@ -21,7 +21,9 @@ interface Ripple { x: number; y: number; t: number; scale: number }
 interface Droplet { x: number; y: number; vx: number; vy: number; floor: number; t: number }
 interface LeafP { x: number; y: number; vx: number; vy: number; rot: number; vr: number; t: number; color: string; size: number }
 
-const TRAIL_MS = 260;
+const TRAIL_MS = 420;
+/** How quickly the trail head catches up with the pointer (higher = tighter). */
+const FOLLOW = 14;
 const PAW_LIFE = 1800;
 const RIPPLE_LIFE = 2400;
 const RIPPLE_CRESTS = 5;
@@ -110,13 +112,20 @@ export const CursorEffects: React.FC = () => {
     const droplets: Droplet[] = [];
     const leaves: LeafP[] = [];
     let lastPaw: { x: number; y: number } | null = null;
+    // eased trail head that glides after the pointer
+    let head: { x: number; y: number } | null = null;
+    let target: { x: number; y: number } | null = null;
+    let lastMove = 0;
+    let lastFrame = performance.now();
     let pawSide: 1 | -1 = 1;
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
       const now = performance.now();
       const { clientX: x, clientY: y } = e;
-      trail.push({ x, y, t: now });
+      target = { x, y };
+      if (!head) head = { x, y };
+      lastMove = now;
 
       if (modeRef.current === 'paws') {
         if (!lastPaw) lastPaw = { x, y };
@@ -178,6 +187,20 @@ export const CursorEffects: React.FC = () => {
     let raf = 0;
     const frame = () => {
       const now = performance.now();
+      const dt = Math.min((now - lastFrame) / 1000, 0.05);
+      lastFrame = now;
+      // glide the head towards the pointer (frame-rate independent easing)
+      if (head && target) {
+        const k = 1 - Math.exp(-FOLLOW * dt);
+        head.x += (target.x - head.x) * k;
+        head.y += (target.y - head.y) * k;
+        const prev = trail[trail.length - 1];
+        if (!prev || Math.hypot(head.x - prev.x, head.y - prev.y) > 0.6) {
+          trail.push({ x: head.x, y: head.y, t: now });
+        } else if (now - lastMove > 600) {
+          head = null; // settled: stop until the next move
+        }
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const { trail: trailColor, main } = colorsRef.current;
@@ -300,17 +323,22 @@ export const CursorEffects: React.FC = () => {
 
       // Trail (all themes)
       while (trail.length && now - trail[0].t > TRAIL_MS) trail.shift();
-      for (let i = 1; i < trail.length; i++) {
-        const a = trail[i - 1];
-        const b = trail[i];
-        const k = 1 - (now - b.t) / TRAIL_MS;
-        ctx.globalAlpha = k * 0.55;
-        ctx.strokeStyle = trailColor;
-        ctx.lineWidth = 1 + k * 4;
-        ctx.lineCap = 'round';
+      // smooth tapered curve: quadratic segments through the midpoints
+      ctx.strokeStyle = trailColor;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (let i = 2; i < trail.length; i++) {
+        const p0 = trail[i - 2];
+        const p1 = trail[i - 1];
+        const p2 = trail[i];
+        const k = 1 - (now - p1.t) / TRAIL_MS;
+        if (k <= 0) continue;
+        const ease = k * k * (3 - 2 * k); // smoothstep fade
+        ctx.globalAlpha = ease * 0.5;
+        ctx.lineWidth = 0.8 + ease * 4.2;
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.moveTo((p0.x + p1.x) / 2, (p0.y + p1.y) / 2);
+        ctx.quadraticCurveTo(p1.x, p1.y, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
         ctx.stroke();
       }
       ctx.globalAlpha = 1;

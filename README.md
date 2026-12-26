@@ -242,13 +242,14 @@ Each page below lists its **purpose**, the **sections and tabs** on it, the **da
 | Section | Behaviour |
 |---|---|
 | Header | **No navbar.** Only the `earthly.` logo (top left) and, in the top-right corner level with the logo, the spinning circular badge, which **is the theme button** (`<ThemeSwitcher variant="badge" />`). Clicking it opens the theme menu below it; its centre icon and circling text change with the theme. On this page, clicking the logo **scrolls smoothly back to the top**. Inside the app, the logo goes to `/home`. |
-| Hero | All-caps headline with a rotating phrase that changes per theme, themed particles, and a photo that moves at a different speed on scroll (no floating cards on it). **Get started** is the only button, and it opens `/auth`. |
+| Hero | All-caps headline with a rotating phrase (solid theme colour) that changes per theme, then a large **CARE ABOUT THE PLANET? LET'S MEET!** tagline with a highlighter underline. **Get started** is the only button, and it opens `/auth`. |
+| Impact map (`components/landing/ImpactMap.tsx`) | Replaces the hero photo and sits **directly on the page background** (no card, no text above or below). A large **Why EARTHLY?** types itself out with a blinking caret on the background (about 2 s), then the map **fades in from the bottom edge to the top** and the pins arrive after it. The hero text on the left stays hidden until the pins start (`onPinsStart`), then rises in from below, so the map is always the first thing visitors see. The land is **one even style per theme**: **Nature** is one even green with layered, darker pine-forest silhouettes, **Aqua** is a blue watercolour wash, **Animal** is embossed tan leather with country borders. **Blinking pins** mark the facts; hovering (or tapping / tabbing to) a pin floats a card up from below the pin with one complete fact (figure, what it means, year, source), opening away from screen edges. Pins are spaced so cards never overlap. Six pins per theme: Nature (forest loss, fires: Global Forest Watch / WRI, Natural Resources Canada, WWF), Animal (WWF Living Planet Report, IUCN elephants, India tiger census, Australian fires, vaquita survey, European birds), Aqua (AIMS Great Barrier Reef, NOAA bleaching and dead zone, Pacific garbage patch, Aral Sea, FAO fisheries). All figures live in `PINS` in that file. Built with `d3-geo` (Miller projection), `topojson-client` and `world-atlas`, plus SVG filters for the textures. |
 | Activity marquee | A straight band of themed activity words, scrolling endlessly. |
-| Stats | 4 cards that count up when scrolled into view. ⚠️ These are placeholder numbers. |
-| How it works (`#how`) | Left: **FROM SCROLLING, / TO SHOWING UP.** on two lines. Right: a 2×2 grid — **1 Discover**, **2 Connect** on top; **4 Make it count** under 1 and **3 Participate** under 2. Each card has a giant watermark number with its title on top. A line draws 1 → 2 → 3 → 4, and a dashed arrow from 4 back to 1 shows the loop. While the grid is on screen the cards fill with colour one after another in flow order, each from its own direction (1 and 2 from the left, 3 from the top, 4 from the right), then clear and repeat. Hovering a card fills it too. |
-| Footer | Contact, Privacy, Terms and social links (each shows an "upcoming launch" toast), plus a large outline wordmark. |
+| Stats | 4 cards that count up when scrolled into view. ⚠️ These are placeholder numbers. Stats and How it works share one screen-height block, so both fit in a single view. |
+| How it works (`#how`) | Left: **FROM SCROLLING, / TO SHOWING UP.** on two lines. Right: a 2×2 grid — **1 Discover**, **2 Connect** on top; **4 Make it count** under 1 and **3 Participate** under 2. Each card has a giant watermark number with its title on top. A line draws 1 → 2 → 3 → 4, and a dashed arrow from 4 back to 1 shows the loop. The cards' colour fill is **tied to scrolling**: each card fills during its own quarter of the scroll range, in flow order and from its own direction (1 and 2 from the left, 3 from the top, 4 from the right). Scrolling back up empties them in reverse. The grid's width is capped by the screen height so it never overflows the view. |
+| Footer | Contact, Privacy, Terms and social links (each shows an "upcoming launch" toast), plus a large `earthly.` wordmark whose letters rise in, and which fills from hollow outline to a moving theme gradient as the footer scrolls into view. |
 
-**Cursor effects** (`components/common/CursorEffects.tsx`, on the landing and auth pages): a short fading trail behind the cursor in every theme, plus a theme extra:
+**Cursor effects** (`components/common/CursorEffects.tsx`, on the landing and auth pages): a smooth, tapered trail that glides after the cursor in every theme, plus a theme extra:
 - **Nature:** leaves burst out where you click.
 - **Animal:** paw prints follow the cursor and fade slowly.
 - **Aqua:** clicking empty background (not text, images or buttons) drops water: a train of light crests and darker troughs spreads out, slowing and fading with distance, followed by a weaker rebound wave. A few splash droplets arc up and make small ripples where they land.
@@ -261,7 +262,7 @@ The effects are drawn on a single canvas that sits **behind** the page content (
 - **Validation:** the email must be valid and the password at least 8 characters. Errors appear under each field.
 - **On submit:** it shows a short loading state, a toast, and then opens `/home`.
 - ⚠️ **Prototype only.** Nothing is sent or stored, and the password is cleared after submit. The backend will replace `handleSubmit` with `POST /auth/login` or `POST /auth/signup`.
-- The right-hand panel shows the theme's photo and particles. The logo returns to `/`.
+- The right-hand panel shows the theme's photo. The logo returns to `/`.
 
 ### 8.2 Home — `/home` (`HomePage.tsx`)
 **Purpose:** the logged-in user's daily starting point.
@@ -597,16 +598,18 @@ These are deliberate shortcuts or open questions. Fix them before calling anythi
 
 The **theme button** in both navbars (`components/common/ThemeSwitcher.tsx`) switches between three themes. The choice is saved in `settings.colorTheme`, and `AppContext` writes it to `<html data-theme="…">`.
 
-| Theme | Palette | Graphics (`ThemeParticles`) | Content changes (`src/theme/themes.ts`) |
+| Theme | Palette | Graphics | Content changes (`src/theme/themes.ts`) |
 |---|---|---|---|
-| 🌿 **Nature** (default) | Greens and light greens | Falling leaves | Plant photo, "Plant trees / Grow gardens…", leaf motifs |
-| 🐾 **Animal** | Warm brown, caramel, sunny yellow | Paw prints appearing and fading | Shelter-dog photo, "Foster pets / Feed strays…", paw motifs |
-| 🌊 **Aqua** | Ocean blues and turquoise | Rising bubbles, animated waves (`WaveBand`) | Lake-cleanup photo, "Clean lakes / Save oceans…", droplet motifs |
+| 🌿 **Nature** (default) | Greens and light greens | Leaf burst on click | Forest-loss map, "Plant trees / Grow gardens…", leaf motifs |
+| 🐾 **Animal** | Warm brown, caramel, sunny yellow | Paw prints following the cursor | Wildlife-decline map, "Foster pets / Feed strays…", paw motifs |
+| 🌊 **Aqua** | Ocean blues and turquoise | Water ripple on click, animated waves (`WaveBand`) | Ocean & water map, "Clean lakes / Save oceans…", droplet motifs |
+
+**Background:** every page has visibly drifting colour fields in the theme's palette  (`components/common/AmbientBackground.tsx`): `strong` on the landing and auth pages, `soft` inside the app. The old floating leaves, paws and bubbles were removed everywhere.
 
 **How it works:**
 - **Colours:** every themed colour is a CSS variable. `--t-900 … --t-50` is the theme's colour scale from dark to light, and `--t-accent` is its highlight colour. Each `[data-theme="…"]` block in `index.css` sets its own values, and dark mode has per-theme versions too.
 - **Use the variables, not hex codes:** write `bg-[var(--t-500)]` or `text-[var(--t-800)]`. A hard-coded `#347A5A` won't change with the theme.
-- **Graphics and text:** icons, particles, the hero image, rotating words and marquee words come from `THEMES` in `src/theme/themes.ts`. Read them with `useColorTheme()`.
+- **Graphics and text:** icons, the auth-page image, rotating words and marquee words come from `THEMES` in `src/theme/themes.ts`. Read them with `useColorTheme()`.
 - **Exceptions:** semantic colours (red for errors and warnings) and the generated cover artwork in `MediaCover` stay the same in every theme on purpose.
 - **Adding a theme:** add an entry to `ColorTheme`, `THEMES` and `THEME_ORDER`, and add a `[data-theme="new"]` palette block in `index.css`.
 
